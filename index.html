@@ -6,182 +6,230 @@
 <title>Estrela do Natal — Presente Interativo Colaborativo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-night: #081226;
-    --bg-night-mid: #10203d;
-    --bg-day-top: #c8d8e8;
-    --bg-day-mid: #e6eef5;
-    --bg-snow: #f4f7fa;
-    --paper: #faf6ef;
-    --paper-border: #d9c9b2;
-    --red: #8c2323;
-    --red-bright: #b83333;
-    --gold: #d9a13b;
-    --gold-light: #f7d98c;
-    --green-tree: #1f4d36;
-    --ink: #2a2420;
-    --ink-muted: #6e635a;
+    --bg-night: #060e1f;
+    --bg-night-mid: #102447;
+    --bg-day-top: #bfd5e8;
+    --bg-day-mid: #e4eef7;
+    --bg-snow: #f6f9fc;
+    --paper: #fcf8f1;
+    --paper-warm: #f5ede0;
+    --paper-border: #dfceb5;
+    --red: #8b1e24;
+    --red-bright: #b82932;
+    --red-glow: rgba(184, 41, 50, 0.28);
+    --gold: #d49b35;
+    --gold-bright: #f5ce73;
+    --gold-light: #fbe5aa;
+    --green-tree: #1b4932;
+    --ink: #261f1b;
+    --ink-muted: #6e6259;
+    --glass: rgba(255, 255, 255, 0.82);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--paper); color: var(--ink);
+    background: var(--paper);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(212, 155, 53, 0.09) 0px, transparent 52%),
+      radial-gradient(at 100% 100%, rgba(139, 30, 36, 0.07) 0px, transparent 52%);
+    color: var(--ink);
     overflow-x: hidden;
   }
   .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .display { font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif; }
   .script { font-family: 'Dancing Script', cursive; }
 
   /* STUDIO / MURAL SHELL */
-  .app-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+  .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
   .topbar {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(250, 246, 239, 0.94); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--paper-border);
-    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(252, 248, 241, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(223, 206, 181, 0.78);
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
   .brand-star {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, #8c2323, #b83333);
-    color: #f7d98c; display: flex; align-items: center; justify-content: center;
-    font-size: 18px; box-shadow: 0 4px 12px rgba(140, 35, 35, 0.25);
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, #8b1e24 0%, #bd2b34 100%);
+    color: var(--gold-light); display: flex; align-items: center; justify-content: center;
+    font-size: 19px; box-shadow: 0 6px 16px rgba(139, 30, 36, 0.32), inset 0 1px 1px rgba(255,255,255,0.3);
+    animation: gentleFloat 3.5s ease-in-out infinite;
   }
-  .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--red); line-height: 1; }
-  .brand-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.5px); }
+  }
+  .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 700; color: var(--red); line-height: 1; }
+  .brand-sub { font-size: 11px; color: var(--ink-muted); margin-top: 3px; font-weight: 500; }
 
   .btn {
-    border: none; border-radius: 999px; padding: 10px 16px;
+    border: none; border-radius: 999px; padding: 10px 18px;
     font-family: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
     text-decoration: none;
   }
-  .btn:active { transform: scale(0.97); }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+  .btn:active { transform: scale(0.96); }
   .btn-primary {
-    background: linear-gradient(135deg, #8c2323, #a82b2b); color: #fff;
-    box-shadow: 0 6px 18px rgba(140, 35, 35, 0.26);
+    background: linear-gradient(135deg, #8b1e24 0%, #b52831 100%); color: #fff;
+    box-shadow: 0 8px 20px rgba(139, 30, 36, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
   }
   .btn-gold {
-    background: linear-gradient(135deg, #d9a13b, #c28822); color: #fff;
-    box-shadow: 0 6px 18px rgba(217, 161, 59, 0.28);
+    background: linear-gradient(135deg, #dfa73e 0%, #bd821f 100%); color: #fff;
+    box-shadow: 0 8px 20px rgba(212, 155, 53, 0.3), inset 0 1px 0 rgba(255,255,255,0.3);
   }
   .btn-whatsapp {
-    background: linear-gradient(135deg, #1fa855, #15803d); color: #fff;
-    box-shadow: 0 6px 18px rgba(21, 128, 61, 0.26);
+    background: linear-gradient(135deg, #22b35b 0%, #15803d 100%); color: #fff;
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28), inset 0 1px 0 rgba(255,255,255,0.25);
   }
   .btn-outline {
-    background: #fff; color: var(--ink); border: 1px solid var(--paper-border);
+    background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 1px solid var(--paper-border);
+    box-shadow: 0 2px 8px rgba(38, 31, 27, 0.04);
   }
   .btn-ghost { background: transparent; color: var(--ink-muted); padding: 8px 12px; }
-  .btn-sm { padding: 7px 12px; font-size: 12px; }
+  .btn-sm { padding: 7px 13px; font-size: 12px; }
 
-  .container { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px 80px; }
+  .container { max-width: 980px; width: 100%; margin: 0 auto; padding: 22px 16px 90px; }
 
   /* HERO BANNER */
   .hero-card {
-    background: radial-gradient(circle at top right, #18315c, #081226);
-    color: #fff; border-radius: 24px; padding: 24px 20px; margin-bottom: 22px;
-    position: relative; overflow: hidden; box-shadow: 0 16px 38px rgba(8, 18, 38, 0.22);
+    background: radial-gradient(circle at 85% 15%, #1d3c73 0%, #0d1d3d 52%, #060e1f 100%);
+    color: #fff; border-radius: 28px; padding: 28px 24px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 22px 48px rgba(6, 14, 31, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(245, 206, 115, 0.24);
+  }
+  .hero-card::before {
+    content: '✦   ✧   ✦   ✧';
+    position: absolute; top: 18px; right: 24px; font-size: 15px; letter-spacing: 6px;
+    color: rgba(251, 229, 170, 0.35); pointer-events: none;
   }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(247, 217, 140, 0.16); border: 1px solid rgba(247, 217, 140, 0.35);
-    color: var(--gold-light); padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: rgba(251, 229, 170, 0.14); border: 1px solid rgba(251, 229, 170, 0.38);
+    color: var(--gold-light); padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    backdrop-filter: blur(6px);
   }
   .hero-title {
-    font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700;
-    line-height: 1.12; margin: 12px 0 8px;
+    font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700;
+    line-height: 1.1; margin: 14px 0 10px; letter-spacing: -0.3px;
   }
-  .hero-title em { color: var(--gold-light); font-style: italic; }
-  .hero-desc { font-size: 13.5px; color: rgba(255,255,255,0.82); line-height: 1.5; max-width: 560px; margin: 0 0 16px; }
+  .hero-title em {
+    background: linear-gradient(90deg, #fbe5aa, #e5aa3e, #fbe5aa);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-style: italic; animation: shimmerGold 4s linear infinite;
+  }
+  @keyframes shimmerGold {
+    to { background-position: 200% center; }
+  }
+  .hero-desc { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; max-width: 580px; margin: 0 0 18px; }
 
   /* ROOM BAR */
   .room-bar {
-    background: #fff; border: 1px solid var(--paper-border); border-radius: 18px;
-    padding: 14px 16px; margin-bottom: 22px;
+    background: var(--glass); backdrop-filter: blur(12px);
+    border: 1px solid var(--paper-border); border-radius: 20px;
+    padding: 15px 18px; margin-bottom: 24px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 8px 24px rgba(38, 31, 27, 0.04);
   }
-  .room-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .room-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .input-mini {
-    border: 1px solid var(--paper-border); border-radius: 10px; padding: 7px 11px;
-    font-family: inherit; font-size: 13px; background: var(--paper); color: var(--ink);
+    border: 1px solid var(--paper-border); border-radius: 11px; padding: 8px 12px;
+    font-family: inherit; font-size: 13px; font-weight: 600; background: #fff; color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
+  .input-mini:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 155, 53, 0.16); }
 
   /* CARDS GRID */
-  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 0; }
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin: 0; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
   .gift-card {
-    background: #fff; border: 1px solid var(--paper-border); border-radius: 20px;
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 22px;
     overflow: hidden; display: flex; flex-direction: column;
-    box-shadow: 0 8px 24px rgba(42, 36, 32, 0.06);
+    box-shadow: 0 10px 28px rgba(38, 31, 27, 0.06);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   }
+  .gift-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(38, 31, 27, 0.11); }
   .gift-card-cover {
-    height: 132px; background: linear-gradient(135deg, #10203d, #1f4d36);
+    height: 142px; background: radial-gradient(circle at 30% 20%, #1d3c73, #0f2438 60%, #173d2a 100%);
     position: relative; display: flex; align-items: center; justify-content: center; padding: 16px;
   }
   .gift-card-avatars { display: flex; align-items: center; }
   .gift-card-avatars img {
-    width: 62px; height: 62px; border-radius: 50%; object-fit: cover;
-    border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    width: 66px; height: 66px; border-radius: 50%; object-fit: cover;
+    border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    transition: transform 0.2s ease;
   }
+  .gift-card:hover .gift-card-avatars img:first-child { transform: translateX(-3px) rotate(-4deg); }
+  .gift-card:hover .gift-card-avatars img:last-child { transform: translateX(3px) rotate(4deg); }
   .gift-card-avatars img + img { margin-left: -14px; }
   .gift-tag {
-    position: absolute; top: 10px; right: 10px;
-    background: rgba(0,0,0,0.45); color: #fff; font-size: 10.5px; font-weight: 600;
-    padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+    position: absolute; top: 11px; right: 11px;
+    background: rgba(6, 14, 31, 0.55); color: var(--gold-light); font-size: 10.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+    border: 1px solid rgba(251, 229, 170, 0.25);
   }
-  .gift-card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-  .gift-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--red); margin: 0 0 4px; }
-  .gift-card-meta { font-size: 12px; color: var(--ink-muted); margin-bottom: 12px; }
+  .gift-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+  .gift-card-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--red); margin: 0 0 4px; }
+  .gift-card-meta { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px; }
   .gift-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
   .gift-card-actions .full { grid-column: 1 / -1; }
 
   /* EDITOR */
-  .editor-wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 110px; }
-  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
+  .editor-wrap { max-width: 740px; margin: 0 auto; padding: 18px 16px 115px; }
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
   .step-pill {
-    background: #fff; border: 1px solid var(--paper-border); border-radius: 12px;
-    padding: 9px 6px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--ink-muted);
-    cursor: pointer;
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 14px;
+    padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    cursor: pointer; transition: all 0.16s ease;
   }
-  .step-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .step-pill.active {
+    background: linear-gradient(135deg, var(--red), var(--red-bright)); color: #fff; border-color: var(--red);
+    box-shadow: 0 6px 16px var(--red-glow);
+  }
   .panel {
-    background: #fff; border: 1px solid var(--paper-border); border-radius: 20px;
-    padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 22px;
+    padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(38, 31, 27, 0.05);
   }
-  .panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--red); margin: 0 0 12px; }
+  .panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--red); margin: 0 0 12px; }
   .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
   .input, .textarea, .select {
-    width: 100%; border: 1px solid var(--paper-border); border-radius: 12px;
-    padding: 10px 12px; font-family: inherit; font-size: 14px; background: var(--paper); color: var(--ink);
+    width: 100%; border: 1px solid var(--paper-border); border-radius: 13px;
+    padding: 11px 13px; font-family: inherit; font-size: 14px; background: var(--paper); color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
   }
-  .textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+  .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--gold); background: #fff; }
+  .textarea { min-height: 115px; resize: vertical; line-height: 1.55; }
   .ornament-edit-item {
     display: flex; gap: 12px; align-items: flex-start;
-    padding: 12px; border: 1px solid var(--paper-border); border-radius: 14px;
+    padding: 13px; border: 1px solid var(--paper-border); border-radius: 16px;
     background: var(--paper); margin-bottom: 10px;
   }
   .thumb-btn {
-    width: 68px; height: 68px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    width: 70px; height: 70px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
     border: 3px solid var(--red); position: relative; cursor: pointer; background: #eee;
+    box-shadow: 0 4px 12px rgba(139, 30, 36, 0.18);
   }
   .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb-btn span {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.35); color: #fff;
-    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    position: absolute; inset: 0; background: rgba(6, 14, 31, 0.48); color: #fff;
+    font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
     opacity: 0; transition: opacity 0.15s;
   }
   .thumb-btn:hover span, .thumb-btn:active span { opacity: 1; }
 
   .editor-footer {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-    background: rgba(250, 246, 239, 0.96); backdrop-filter: blur(12px);
+    background: rgba(252, 248, 241, 0.92); backdrop-filter: blur(14px);
     border-top: 1px solid var(--paper-border); padding: 12px 16px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
@@ -192,14 +240,21 @@
   .stage {
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    background: radial-gradient(circle at 50% 25%, #162c54 0%, #091326 65%, #050b17 100%);
-    transition: background 1.6s ease;
+    background: radial-gradient(circle at 50% 22%, #1b386e 0%, #0a1730 58%, #040914 100%);
+    transition: background 1.8s cubic-bezier(0.22, 1, 0.36, 1);
     user-select: none;
   }
   .stage.lit {
-    background: linear-gradient(180deg, #b8cde0 0%, #dce7f0 48%, #eef3f7 76%, #f7f9fb 100%);
+    background: linear-gradient(180deg, #b5cde3 0%, #d9e7f2 46%, #edf3f8 76%, #f8fafc 100%);
   }
   #snowCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  .aurora-glow {
+    position: absolute; top: -15%; left: 10%; right: 10%; height: 48%;
+    background: radial-gradient(ellipse at center, rgba(245, 206, 115, 0.16) 0%, rgba(72, 130, 214, 0.08) 45%, transparent 72%);
+    pointer-events: none; z-index: 1; transition: opacity 1.5s ease;
+  }
+  .stage.lit .aurora-glow { opacity: 0; }
 
   .stage-hud {
     position: relative; z-index: 20; width: 100%; max-width: 480px;
@@ -207,89 +262,103 @@
   }
   .hud-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .hud-pill {
-    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-    backdrop-filter: blur(8px); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
-    cursor: pointer;
+    background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
   }
   .stage.lit .hud-pill {
-    background: rgba(255,255,255,0.75); color: var(--ink); border-color: rgba(140,35,35,0.18);
+    background: rgba(255,255,255,0.82); color: var(--ink); border-color: rgba(139,30,36,0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   }
   .couple-heading {
-    font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; font-style: italic;
-    color: #fff; margin: 4px 0 2px; text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    font-family: 'Cormorant Garamond', serif; font-size: 35px; font-weight: 700; font-style: italic;
+    color: #fff; margin: 4px 0 2px; text-shadow: 0 3px 18px rgba(0,0,0,0.45);
     transition: color 1.2s ease, text-shadow 1.2s ease;
   }
-  .stage.lit .couple-heading { color: var(--red); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+  .stage.lit .couple-heading { color: var(--red); text-shadow: 0 1px 0 rgba(255,255,255,0.9); }
   .surprise-counter {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px;
-    color: rgba(255,255,255,0.88); margin: 0;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px;
+    color: rgba(255,255,255,0.9); margin: 0;
     transition: color 1.2s ease;
   }
-  .stage.lit .surprise-counter { color: #4a403a; }
+  .stage.lit .surprise-counter { color: #4a3f38; }
 
   /* NIGHT INTRO PROMPT */
   .night-hint {
-    position: absolute; top: 35%; left: 50%; transform: translateX(-50%);
-    z-index: 18; text-align: center; pointer-events: none; width: 260px;
-    transition: opacity 0.6s ease;
+    position: absolute; top: 34%; left: 50%; transform: translateX(-50%);
+    z-index: 18; text-align: center; pointer-events: none; width: 275px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
   }
-  .stage.lit .night-hint { opacity: 0; }
+  .stage.lit .night-hint { opacity: 0; transform: translateX(-50%) translateY(-10px); }
   .night-hint p {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px;
-    color: var(--gold-light); margin: 0 0 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px;
+    color: var(--gold-light); margin: 0 0 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.7);
   }
 
   /* TREE ASSEMBLY */
   .tree-scene {
-    position: relative; z-index: 10; width: 100%; max-width: 430px; height: 74vh; max-height: 640px;
+    position: relative; z-index: 10; width: 100%; max-width: 430px; height: 74vh; max-height: 645px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     padding-bottom: 18px;
   }
   .bg-pines {
-    position: absolute; bottom: 52px; left: 0; right: 0; height: 140px;
-    opacity: 0; transition: opacity 1.6s ease; pointer-events: none; z-index: 1;
+    position: absolute; bottom: 52px; left: 0; right: 0; height: 145px;
+    opacity: 0; transition: opacity 1.8s ease; pointer-events: none; z-index: 1;
   }
-  .stage.lit .bg-pines { opacity: 0.55; }
+  .stage.lit .bg-pines { opacity: 0.58; }
   .snow-ground {
-    position: absolute; bottom: 0; left: -10%; right: -10%; height: 78px;
-    background: linear-gradient(180deg, #e5edf4 0%, #ffffff 100%);
-    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
+    position: absolute; bottom: 0; left: -10%; right: -10%; height: 82px;
+    background: linear-gradient(180deg, #e3ecf4 0%, #ffffff 100%);
+    border-radius: 50% 50% 0 0 / 28px 28px 0 0;
     opacity: 0; transition: opacity 1.4s ease; z-index: 2;
+    box-shadow: 0 -6px 20px rgba(255,255,255,0.5);
   }
   .stage.lit .snow-ground { opacity: 1; }
 
   .tree-container {
-    position: relative; width: 340px; height: 470px; z-index: 5;
+    position: relative; width: 344px; height: 474px; z-index: 5;
     display: flex; align-items: center; justify-content: center;
   }
   .tree-svg {
     width: 100%; height: 100%;
-    filter: brightness(0.28) saturate(0.5) drop-shadow(0 12px 24px rgba(0,0,0,0.5));
-    transform: scale(0.95);
-    transition: filter 1.4s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: brightness(0.26) saturate(0.45) drop-shadow(0 14px 28px rgba(0,0,0,0.6));
+    transform: scale(0.94);
+    transition: filter 1.5s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .stage.lit .tree-svg {
-    filter: brightness(1) saturate(1.08) drop-shadow(0 14px 24px rgba(26, 48, 36, 0.25));
+    filter: brightness(1) saturate(1.1) drop-shadow(0 16px 26px rgba(22, 46, 33, 0.28));
     transform: scale(1);
+  }
+
+  .fairy-twinkle-a { animation: twinkleA 2.2s infinite ease-in-out; }
+  .fairy-twinkle-b { animation: twinkleB 2.8s infinite ease-in-out; }
+  @keyframes twinkleA {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes twinkleB {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
   }
 
   /* TOP STAR BUTTON */
   .top-star-btn {
-    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    width: 74px; height: 74px; border: none; background: transparent; cursor: pointer;
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    width: 78px; height: 78px; border: none; background: transparent; cursor: pointer;
     z-index: 25; display: flex; align-items: center; justify-content: center;
     animation: starPulse 2.2s infinite ease-in-out;
   }
   @keyframes starPulse {
-    0%, 100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 12px rgba(247, 217, 140, 0.85)); }
-    50% { transform: translateX(-50%) scale(1.11); filter: drop-shadow(0 0 24px rgba(247, 217, 140, 1)); }
+    0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); filter: drop-shadow(0 0 14px rgba(251, 229, 170, 0.85)); }
+    50% { transform: translateX(-50%) scale(1.13) rotate(3deg); filter: drop-shadow(0 0 28px rgba(251, 229, 170, 1)); }
   }
 
   /* PHOTO ORNAMENTS ON TREE */
   .ornament-node {
-    position: absolute; width: 46px; height: 46px; border-radius: 50%;
+    position: absolute; width: 48px; height: 48px; border-radius: 50%;
     transform: translate(-50%, -50%) scale(0);
-    border: 2.5px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.32), 0 0 0 2px var(--red);
+    border: 2.5px solid #fff; box-shadow: 0 5px 14px rgba(0,0,0,0.34), 0 0 0 2.5px var(--red);
     overflow: hidden; cursor: pointer; z-index: 15; background: #fff; padding: 0;
     opacity: 0; pointer-events: none;
     transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
@@ -298,35 +367,39 @@
     opacity: 1; pointer-events: auto;
     transform: translate(-50%, -50%) scale(1);
   }
+  .stage.lit .ornament-node:hover {
+    transform: translate(-50%, -50%) scale(1.14) !important;
+    z-index: 22;
+  }
   .ornament-node.unseen { animation: ornamentGlow 2.4s infinite ease-in-out; }
   @keyframes ornamentGlow {
-    0%, 100% { box-shadow: 0 4px 12px rgba(0,0,0,0.32), 0 0 0 2px var(--red), 0 0 10px rgba(247,217,140,0.6); }
-    50% { box-shadow: 0 4px 14px rgba(0,0,0,0.38), 0 0 0 2.5px var(--gold), 0 0 18px rgba(247,217,140,1); }
+    0%, 100% { box-shadow: 0 5px 14px rgba(0,0,0,0.34), 0 0 0 2.5px var(--red), 0 0 12px rgba(251,229,170,0.65); }
+    50% { box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 0 3px var(--gold-bright), 0 0 22px rgba(251,229,170,1); }
   }
   .ornament-node img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* GIFT BOXES AT BASE */
   .gifts-row {
     position: relative; z-index: 16; display: flex; align-items: flex-end; justify-content: center;
-    gap: 10px; margin-top: -26px; opacity: 0; transform: translateY(14px);
-    transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+    gap: 10px; margin-top: -26px; opacity: 0; transform: translateY(16px);
+    transition: opacity 1s ease 0.45s, transform 1s ease 0.45s;
   }
   .stage.lit .gifts-row { opacity: 1; transform: translateY(0); }
   .gift-box-btn {
     border: none; background: transparent; padding: 0; cursor: pointer;
-    position: relative; transition: transform 0.2s ease;
+    position: relative; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .gift-box-btn:hover { transform: translateY(-4px) scale(1.04); }
+  .gift-box-btn:hover { transform: translateY(-6px) scale(1.06); }
   .gift-box-btn.unseen { animation: giftBounce 2.6s infinite ease-in-out; }
   @keyframes giftBounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+    50% { transform: translateY(-6px); }
   }
 
   /* MODALS INSIDE STAGE */
   .stage-modal {
     position: fixed; inset: 0; z-index: 150;
-    background: rgba(12, 18, 32, 0.72); backdrop-filter: blur(8px);
+    background: rgba(6, 14, 31, 0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     display: flex; align-items: center; justify-content: center; padding: 18px;
     animation: fadeIn 0.25s ease;
   }
@@ -335,95 +408,110 @@
   .modal-close {
     position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
     border-radius: 50%; border: 1px solid var(--paper-border); background: #fff;
-    color: var(--ink); font-size: 16px; cursor: pointer; z-index: 10;
+    color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; z-index: 10;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease;
   }
+  .modal-close:hover { transform: scale(1.08); }
 
   /* ORNAMENT POLAROID CARD */
   .memory-card {
-    background: var(--paper); border: 1px solid var(--paper-border); border-radius: 22px;
-    width: 100%; max-width: 370px; padding: 18px 18px 20px; position: relative;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45); text-align: center;
-    animation: cardSpinIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    background: var(--paper); border: 1px solid var(--paper-border); border-radius: 24px;
+    width: 100%; max-width: 375px; padding: 18px 18px 20px; position: relative;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.5); text-align: center;
+    animation: cardSpinIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes cardSpinIn {
-    0% { opacity: 0; transform: scale(0.72) rotateY(-40deg); }
+    0% { opacity: 0; transform: scale(0.76) rotateY(-32deg); }
     100% { opacity: 1; transform: scale(1) rotateY(0deg); }
   }
   .memory-photo-frame {
-    background: #fff; padding: 10px 10px 14px; border-radius: 14px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1); margin-bottom: 14px;
+    background: #fff; padding: 10px 10px 14px; border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 14px;
+    border: 1px solid rgba(223, 206, 181, 0.5);
   }
   .memory-photo-frame img {
-    width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 8px; display: block;
+    width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 10px; display: block;
   }
   .memory-title {
-    font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; font-style: italic;
     color: var(--red); margin: 0 0 6px;
   }
-  .memory-caption { font-size: 14px; color: var(--ink); line-height: 1.5; margin: 0 0 14px; }
+  .memory-caption { font-size: 14px; color: var(--ink); line-height: 1.52; margin: 0 0 15px; }
   .memory-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
   /* STAR LETTER & ENVELOPE */
   .letter-sheet {
-    background: var(--paper); border: 2px solid var(--paper-border); border-radius: 22px;
-    width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto;
+    background: var(--paper); border: 2px solid var(--paper-border); border-radius: 24px;
+    width: 100%; max-width: 415px; max-height: 86vh; overflow-y: auto;
     padding: 24px 20px 28px; position: relative; text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    box-shadow: 0 28px 65px rgba(0,0,0,0.5);
+    animation: cardSpinIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .counter-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    margin: 12px 0 6px; padding: 12px 6px;
+    margin: 12px 0 6px; padding: 13px 6px;
     border-top: 1px solid var(--paper-border); border-bottom: 1px solid var(--paper-border);
   }
-  .counter-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--ink); line-height: 1; }
-  .counter-lbl { font-size: 10px; letter-spacing: 1.5px; color: var(--red); font-weight: 700; margin-top: 4px; }
+  .counter-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .counter-lbl { font-size: 10px; letter-spacing: 1.6px; color: var(--red); font-weight: 700; margin-top: 4px; }
 
   .envelope-box {
-    margin: 18px auto 6px; background: #f2eadc;
-    border: 3px dashed var(--red); border-radius: 14px; padding: 20px 16px;
-    position: relative; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.1);
-    transition: transform 0.2s ease;
+    margin: 18px auto 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f5ede0,
+      #f5ede0 12px,
+      #f0e4d2 12px,
+      #f0e4d2 24px
+    );
+    border: 3px dashed var(--red); border-radius: 16px; padding: 22px 16px;
+    position: relative; cursor: pointer; box-shadow: 0 12px 26px rgba(38, 31, 27, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .envelope-box:hover { transform: scale(1.02); }
+  .envelope-box:hover { transform: scale(1.02); box-shadow: 0 16px 32px rgba(139, 30, 36, 0.18); }
   .wax-seal {
-    width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 10px;
-    background: radial-gradient(circle at 30% 30%, #c93b3b, #7a1818);
-    color: #f7d98c; display: flex; align-items: center; justify-content: center;
-    font-size: 20px; box-shadow: 0 4px 12px rgba(122, 24, 24, 0.45);
+    width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 10px;
+    background: radial-gradient(circle at 30% 30%, #d13842, #73141a);
+    color: var(--gold-light); display: flex; align-items: center; justify-content: center;
+    font-size: 21px; box-shadow: 0 6px 14px rgba(115, 20, 26, 0.45), inset 0 2px 3px rgba(255,255,255,0.28);
   }
-  .letter-body { text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.62; color: var(--ink); margin-top: 14px; }
+  .letter-body { text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 19.5px; line-height: 1.64; color: var(--ink); margin-top: 14px; }
   .letter-body p:first-of-type::first-letter {
-    float: left; font-size: 52px; line-height: 0.85; padding-right: 8px; padding-top: 4px;
+    float: left; font-size: 54px; line-height: 0.85; padding-right: 9px; padding-top: 4px;
     color: var(--red); font-weight: 700;
   }
   .inline-polaroid {
     background: #fff; padding: 8px 8px 22px; border-radius: 6px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.14); margin: 14px auto; max-width: 240px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.14); margin: 14px auto; max-width: 240px;
     transform: rotate(-1.5deg);
   }
   .inline-polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
 
   /* VOUCHER CARD */
   .voucher-card {
-    background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
-    border: 2px solid var(--gold); border-radius: 20px;
-    width: 100%; max-width: 370px; padding: 22px 18px; position: relative; text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    background: linear-gradient(180deg, #fffdf9 0%, #f6ede0 100%);
+    border: 2px solid var(--gold); border-radius: 22px;
+    width: 100%; max-width: 375px; padding: 24px 18px; position: relative; text-align: center;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.5);
+    animation: cardSpinIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .voucher-badge {
-    display: inline-block; background: var(--red); color: #fff; font-size: 10.5px;
-    font-weight: 700; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 999px;
+    display: inline-block; background: linear-gradient(135deg, var(--red), var(--red-bright));
+    color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 5px 14px; border-radius: 999px;
   }
 
-  /* SHARE MODAL */
+  /* SHARE / EXPORT MODAL */
   .share-sheet {
-    background: #fff; border-radius: 22px; width: 100%; max-width: 440px;
-    padding: 22px 18px; position: relative; max-height: 90vh; overflow-y: auto;
+    background: #fff; border-radius: 24px; width: 100%; max-width: 445px;
+    padding: 24px 20px; position: relative; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.5);
   }
   .wa-preview {
-    background: #e7ffdb; border-radius: 14px; padding: 12px; margin: 12px 0;
-    border-left: 4px solid #25d366; font-size: 13px; color: #111b21;
+    background: #e7ffdb; border-radius: 14px; padding: 13px; margin: 12px 0;
+    border-left: 4px solid #25d366; font-size: 13px; color: #111b21; line-height: 1.45;
   }
 </style>
 </head>
@@ -431,14 +519,13 @@
 
 <div id="app"></div>
 
-<!-- Global persistent file inputs so mobile gallery never drops state -->
 <input type="file" id="globalSinglePhotoInput" accept="image/*" style="display:none" />
 <input type="file" id="globalMultiPhotoInput" accept="image/*" multiple style="display:none" />
 <input type="file" id="globalBackupInput" accept=".json,application/json" style="display:none" />
 
 <script>
 // =========================================================================
-// SAMPLE SVG ARTWORKS (HIGH-CRISP DEFAULT ROMANTIC & FESTIVE ILLUSTRATIONS)
+// SAMPLE SVG ARTWORKS (CRISP DEFAULT ROMANTIC & FESTIVE ILLUSTRATIONS)
 // =========================================================================
 function makeArtDataUri(title, c1, c2, emoji) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
@@ -457,14 +544,14 @@ function makeArtDataUri(title, c1, c2, emoji) {
 }
 
 const ART = {
-  roses: makeArtDataUri('Nossas Rosas', '#8c2323', '#c94a4a', '🌹'),
+  roses: makeArtDataUri('Nossas Rosas', '#8b1e24', '#c94a4a', '🌹'),
   start: makeArtDataUri('O Começo', '#162c54', '#2e5894', '✨'),
   concert: makeArtDataUri('Nosso Show', '#3b1d5e', '#7b3fa1', '🎶'),
-  trip: makeArtDataUri('Nossa Viagem', '#1b4d3e', '#32826a', '✈️'),
+  trip: makeArtDataUri('Nossa Viagem', '#1b4932', '#32826a', '✈️'),
   dinner: makeArtDataUri('Jantar Especial', '#7a3b18', '#c26d2d', '🕯️'),
   hug: makeArtDataUri('Sempre Juntos', '#6e1e3a', '#b33963', '❤️'),
-  perfume: makeArtDataUri('Vale Perfume', '#8c2323', '#d9a13b', '🎁'),
-  shopping: makeArtDataUri('Vale Compras', '#1f4d36', '#d9a13b', '🛍️')
+  perfume: makeArtDataUri('Vale Perfume', '#8b1e24', '#d49b35', '🎁'),
+  shopping: makeArtDataUri('Vale Compras', '#1b4932', '#d49b35', '🛍️')
 };
 
 const ORNAMENT_POSITIONS = [
@@ -486,9 +573,7 @@ const DEMO_CARDS = [
     startDate: '2023-03-14',
     musicTheme: 'christmas-bells',
     letterTitle: 'Victor deixou uma carta para você',
-    letterBody: 'Desde que você entrou na minha vida, cada dia ganhou mais luz, mais risadas e mais sentido. Montei essa árvore com algumas das nossas lembranças favoritas para lembrar o quanto eu amo construir cada capítulo ao seu lado.
-
-Que este Natal seja apenas mais um de infinitos que vamos celebrar juntos. Feliz Natal, meu amor!',
+    letterBody: 'Desde que você entrou na minha vida, cada dia ganhou mais luz, mais risadas e mais sentido. Montei essa árvore com algumas das nossas lembranças favoritas para lembrar o quanto eu amo construir cada capítulo ao seu lado.\n\nQue este Natal seja apenas mais um de infinitos que vamos celebrar juntos. Feliz Natal, meu amor!',
     ornaments: [
       { id: 'o1', title: 'O começo de tudo', caption: 'O dia em que a nossa história começou e mudou tudo para melhor.', photo: ART.start },
       { id: 'o2', title: 'As rosas', caption: 'Porque você merece flores em todos os momentos da vida.', photo: ART.roses },
@@ -612,7 +697,6 @@ function startChristmasMelody(theme = 'christmas-bells') {
     if (!audioCtx) audioCtx = new AudioContext();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    // Notes for "We Wish You a Merry Christmas" / "Jingle Bells" chime
     const melodies = {
       'christmas-bells': [
         [261.63, 0.35], [349.23, 0.35], [349.23, 0.2], [392.00, 0.2], [349.23, 0.2], [329.63, 0.2],
@@ -659,15 +743,14 @@ function stopChristmasMelody() {
 // APPLICATION STATE
 // =========================================================================
 const state = {
-  view: 'mural', // 'mural' | 'editor' | 'stage'
+  view: 'mural',
   giftOnlyMode: false,
   roomCode: localStorage.getItem('estrela_room') || 'NATAL-AMIGOS',
   userName: localStorage.getItem('estrela_user') || 'Victor',
   cards: [],
   activeCardId: null,
   editorStep: 1,
-  saveStatus: 'Salvo no dispositivo',
-  // Stage interactive state
+  saveStatus: '✓ Salvo no dispositivo',
   treeLit: false,
   openedOrnaments: new Set(),
   openedVouchers: new Set(),
@@ -680,7 +763,6 @@ const state = {
   antigravityModal: false
 };
 
-// If this HTML was exported as a standalone gift file, inject embedded card directly:
 const EMBEDDED_GIFT_CARD = window.__EMBEDDED_GIFT_CARD__ || null;
 
 function escapeHtml(str) {
@@ -699,12 +781,12 @@ function getActiveCard() {
 // STANDALONE PORTABLE GIFT EXPORTER (.HTML FOR WHATSAPP / OFFLINE / WEB)
 // =========================================================================
 function buildStandaloneGiftHtml(card) {
-  const safeJson = JSON.stringify(card).replace(/<\//g, '<\/');
+  const safeJson = JSON.stringify(card).replace(/<\//g, '<\\/');
   const currentDocHtml = document.documentElement.outerHTML;
-  const injection = `<script>window.__EMBEDDED_GIFT_CARD__ = ${safeJson};<\/script>`;
-  return '<!DOCTYPE html>
-' + currentDocHtml.replace('<script>', injection + '
-<script>');
+  const openScriptTag = '<' + 'script>';
+  const closeScriptTag = '<' + '/script>';
+  const injection = openScriptTag + 'window.__EMBEDDED_GIFT_CARD__ = ' + safeJson + ';' + closeScriptTag;
+  return '<!DOCTYPE html>\n' + currentDocHtml.replace(openScriptTag, injection + '\n' + openScriptTag);
 }
 
 function downloadStandaloneGift(cardId) {
@@ -744,9 +826,63 @@ async function shareStandaloneGiftWhatsApp(cardId) {
       if (e.name === 'AbortError') return;
     }
   }
-  // Fallback: download file + open WhatsApp message prompt
   downloadStandaloneGift(cardId);
   alert(`Arquivo "${filename}" baixado! Agora basta anexar esse arquivo na conversa do WhatsApp para ${card.recipientName} abrir no celular.`);
+}
+
+// =========================================================================
+// FULL STUDIO BACKUP EXPORT / IMPORT
+// =========================================================================
+function exportFullStudioBackup() {
+  const payload = {
+    app: 'EstrelaDoNatal',
+    exportedAt: new Date().toISOString(),
+    roomCode: state.roomCode,
+    userName: state.userName,
+    cards: state.cards
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `estrela-do-natal-projeto-completo-${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function triggerImportBackup() {
+  const input = document.getElementById('globalBackupInput');
+  input.value = '';
+  input.onchange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        const importedCards = Array.isArray(data) ? data : (data.cards || []);
+        if (!importedCards.length) {
+          alert('Nenhum cartão encontrado neste arquivo.');
+          return;
+        }
+        for (const c of importedCards) {
+          await dbSaveCard(c);
+          const idx = state.cards.findIndex(x => x.id === c.id);
+          if (idx >= 0) state.cards[idx] = c;
+          else state.cards.unshift(c);
+        }
+        if (data.roomCode) { state.roomCode = data.roomCode; localStorage.setItem('estrela_room', data.roomCode); }
+        render();
+        alert(`✅ ${importedCards.length} cartão(ões) importado(s) com todas as fotos e informações!`);
+      } catch (err) {
+        alert('Erro ao ler o arquivo de backup JSON.');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
 }
 
 // =========================================================================
@@ -755,7 +891,6 @@ async function shareStandaloneGiftWhatsApp(cardId) {
 function getElapsedBreakdown(dateStr) {
   const start = new Date((dateStr || '2023-03-14') + 'T00:00:00');
   const now = new Date();
-  let diff = Math.max(0, now - start);
 
   let years = now.getFullYear() - start.getFullYear();
   let months = now.getMonth() - start.getMonth();
@@ -804,18 +939,18 @@ function initSnowCanvas() {
   let w = canvas.width = window.innerWidth;
   let h = canvas.height = window.innerHeight;
 
-  const flakes = Array.from({ length: 75 }, () => ({
+  const flakes = Array.from({ length: 85 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: Math.random() * 2.8 + 1,
-    vy: Math.random() * 1.1 + 0.35,
-    vx: (Math.random() - 0.5) * 0.5,
-    alpha: Math.random() * 0.65 + 0.25
+    r: Math.random() * 2.9 + 1,
+    vy: Math.random() * 1.15 + 0.35,
+    vx: (Math.random() - 0.5) * 0.55,
+    alpha: Math.random() * 0.7 + 0.25
   }));
 
   function loop() {
     ctx.clearRect(0, 0, w, h);
-    const speedMult = state.treeLit ? 1.6 : 0.7;
+    const speedMult = state.treeLit ? 1.65 : 0.7;
     for (const f of flakes) {
       f.y += f.vy * speedMult;
       f.x += f.vx;
@@ -851,27 +986,21 @@ function createNewCard(preset = 'couple') {
       recipientName: 'Meu Amor',
       senderName: state.userName,
       letterTitle: `${state.userName} deixou uma carta para você`,
-      letterBody: 'Cada momento ao seu lado transforma dias comuns em memórias que eu quero guardar para sempre. Que o nosso Natal seja cheio de carinho, paz e sonhos realizados.
-
-Te amo muito!'
+      letterBody: 'Cada momento ao seu lado transforma dias comuns em memórias que eu quero guardar para sempre. Que o nosso Natal seja cheio de carinho, paz e sonhos realizados.\n\nTe amo muito!'
     },
     family: {
       coupleNames: `Família ${state.userName}`,
       recipientName: 'Família',
       senderName: state.userName,
       letterTitle: `Uma mensagem de Natal de ${state.userName}`,
-      letterBody: 'Obrigado por serem meu abrigo, minha alegria e minha maior inspiração todos os anos. Mesmo nos dias corridos, vocês são o meu melhor presente.
-
-Feliz Natal para todos nós!'
+      letterBody: 'Obrigado por serem meu abrigo, minha alegria e minha maior inspiração todos os anos. Mesmo nos dias corridos, vocês são o meu melhor presente.\n\nFeliz Natal para todos nós!'
     },
     friend: {
       coupleNames: `${state.userName} & Amizade`,
       recipientName: 'Meu Amigo(a)',
       senderName: state.userName,
       letterTitle: `${state.userName} preparou uma surpresa para você`,
-      letterBody: 'Amizade de verdade é aquela que torna qualquer fase mais leve. Separei algumas fotos nossas para agradecer por estar sempre por perto.
-
-Feliz Natal e um ano novo incrível!'
+      letterBody: 'Amizade de verdade é aquela que torna qualquer fase mais leve. Separei algumas fotos nossas para agradecer por estar sempre por perto.\n\nFeliz Natal e um ano novo incrível!'
     }
   };
   const p = presets[preset] || presets.couple;
@@ -1053,7 +1182,7 @@ function renderWatercolorTreeSvg() {
   <svg class="tree-svg" viewBox="0 0 360 490" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="treeGlow" cx="50%" cy="45%" r="50%">
-        <stop offset="0%" stop-color="#ffe799" stop-opacity="0.45"/>
+        <stop offset="0%" stop-color="#ffe799" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#ffe799" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="boughDark" x1="0" y1="0" x2="1" y2="1">
@@ -1072,48 +1201,42 @@ function renderWatercolorTreeSvg() {
       </linearGradient>
     </defs>
 
-    <!-- Warm aura behind lit tree -->
-    <circle cx="180" cy="240" r="175" fill="url(#treeGlow)"/>
-
-    <!-- Trunk -->
+    <circle cx="180" cy="240" r="178" fill="url(#treeGlow)"/>
     <path d="M162 405 L198 405 L205 468 L155 468 Z" fill="url(#trunkGrad)"/>
 
-    <!-- Layered watercolor pine tiers -->
     <path d="M180 315 C115 325 58 375 34 415 C95 425 145 418 180 412 C215 418 265 425 326 415 C302 375 245 325 180 315 Z" fill="url(#boughDark)"/>
     <path d="M180 245 C120 258 72 305 52 348 C108 358 148 350 180 345 C212 350 252 358 308 348 C288 305 240 258 180 245 Z" fill="url(#boughLight)"/>
     <path d="M180 175 C130 188 88 232 72 275 C120 284 152 278 180 272 C208 278 240 284 288 275 C272 232 230 188 180 175 Z" fill="url(#boughDark)"/>
     <path d="M180 112 C142 124 110 162 96 202 C134 210 160 205 180 200 C200 205 226 210 264 202 C250 162 218 124 180 112 Z" fill="url(#boughLight)"/>
     <path d="M180 54 C155 68 134 98 124 132 C150 138 168 135 180 132 C192 135 210 138 236 132 C226 98 205 68 180 54 Z" fill="url(#boughDark)"/>
 
-    <!-- Red beaded garlands -->
-    <path d="M132 134 Q180 156 228 134" stroke="#b83333" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
-    <path d="M104 202 Q180 232 256 202" stroke="#b83333" stroke-width="3.2" stroke-dasharray="2 5" stroke-linecap="round"/>
-    <path d="M80 274 Q180 310 280 274" stroke="#b83333" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-    <path d="M56 348 Q180 388 304 348" stroke="#b83333" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M132 134 Q180 156 228 134" stroke="#b82932" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M104 202 Q180 232 256 202" stroke="#b82932" stroke-width="3.2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M80 274 Q180 310 280 274" stroke="#b82932" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M56 348 Q180 388 304 348" stroke="#b82932" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
 
-    <!-- Warm fairy lights -->
     <g fill="#ffe89e">
-      <circle cx="155" cy="112" r="3.5"/><circle cx="204" cy="118" r="3.5"/>
-      <circle cx="128" cy="176" r="4"/><circle cx="178" cy="184" r="4"/><circle cx="232" cy="174" r="4"/>
-      <circle cx="105" cy="246" r="4.2"/><circle cx="154" cy="256" r="4.2"/><circle cx="208" cy="252" r="4.2"/><circle cx="256" cy="244" r="4.2"/>
-      <circle cx="82" cy="318" r="4.5"/><circle cx="136" cy="330" r="4.5"/><circle cx="192" cy="328" r="4.5"/><circle cx="246" cy="326" r="4.5"/><circle cx="282" cy="316" r="4.5"/>
-      <circle cx="64" cy="392" r="4.5"/><circle cx="122" cy="402" r="4.5"/><circle cx="180" cy="404" r="4.5"/><circle cx="238" cy="400" r="4.5"/><circle cx="296" cy="390" r="4.5"/>
+      <circle class="fairy-twinkle-a" cx="155" cy="112" r="3.8"/><circle class="fairy-twinkle-b" cx="204" cy="118" r="3.8"/>
+      <circle class="fairy-twinkle-b" cx="128" cy="176" r="4.2"/><circle class="fairy-twinkle-a" cx="178" cy="184" r="4.2"/><circle class="fairy-twinkle-b" cx="232" cy="174" r="4.2"/>
+      <circle class="fairy-twinkle-a" cx="105" cy="246" r="4.4"/><circle class="fairy-twinkle-b" cx="154" cy="256" r="4.4"/><circle class="fairy-twinkle-a" cx="208" cy="252" r="4.4"/><circle class="fairy-twinkle-b" cx="256" cy="244" r="4.4"/>
+      <circle class="fairy-twinkle-b" cx="82" cy="318" r="4.6"/><circle class="fairy-twinkle-a" cx="136" cy="330" r="4.6"/><circle class="fairy-twinkle-b" cx="192" cy="328" r="4.6"/><circle class="fairy-twinkle-a" cx="246" cy="326" r="4.6"/><circle class="fairy-twinkle-b" cx="282" cy="316" r="4.6"/>
+      <circle class="fairy-twinkle-a" cx="64" cy="392" r="4.6"/><circle class="fairy-twinkle-b" cx="122" cy="402" r="4.6"/><circle class="fairy-twinkle-a" cx="180" cy="404" r="4.6"/><circle class="fairy-twinkle-b" cx="238" cy="400" r="4.6"/><circle class="fairy-twinkle-a" cx="296" cy="390" r="4.6"/>
     </g>
   </svg>`;
 }
 
 function renderGiftBoxSvg(idx) {
   const palettes = [
-    { box: '#9e2a2b', ribbon: '#f7d98c', w: 54, h: 48 },
-    { box: '#2b4c7e', ribbon: '#c93b3b', w: 66, h: 56 },
-    { box: '#d99b9b', ribbon: '#ffffff', w: 74, h: 62 },
-    { box: '#5e3a58', ribbon: '#f7d98c', w: 62, h: 52 }
+    { box: '#9e2329', ribbon: '#fbe5aa', w: 54, h: 48 },
+    { box: '#27497a', ribbon: '#d13842', w: 66, h: 56 },
+    { box: '#d9959b', ribbon: '#ffffff', w: 74, h: 62 },
+    { box: '#5e3758', ribbon: '#fbe5aa', w: 62, h: 52 }
   ];
   const p = palettes[idx % palettes.length];
   return `
   <svg width="${p.w}" height="${p.h}" viewBox="0 0 80 72" fill="none">
-    <rect x="10" y="22" width="60" height="46" rx="5" fill="${p.box}"/>
-    <rect x="6" y="14" width="68" height="12" rx="4" fill="${p.box}" filter="brightness(1.1)"/>
+    <rect x="10" y="22" width="60" height="46" rx="6" fill="${p.box}"/>
+    <rect x="6" y="14" width="68" height="12" rx="4" fill="${p.box}" filter="brightness(1.12)"/>
     <rect x="35" y="14" width="10" height="54" fill="${p.ribbon}"/>
     <path d="M40 14 C28 2 16 8 24 16 C30 18 37 15 40 14 Z" fill="${p.ribbon}"/>
     <path d="M40 14 C52 2 64 8 56 16 C50 18 43 15 40 14 Z" fill="${p.ribbon}"/>
@@ -1143,8 +1266,8 @@ function renderMural() {
 
     <main class="container">
       <section class="hero-card">
-        <span class="hero-badge">🎄 Projeto Colaborativo de Natal</span>
-        <h1 class="hero-title">Um Natal especial <em>com presentes para abrir.</em></h1>
+        <span class="hero-badge">🎄 Edição Especial • Projeto Colaborativo</span>
+        <h1 class="hero-title">Um Natal inesquecível <em>com presentes para abrir.</em></h1>
         <p class="hero-desc">
           Cada bola na árvore guarda uma foto em alta definição e uma lembrança, a estrela acende a noite com a sua carta e o contador do casal, e os pacotes aos pés da árvore escondem Vales-Presente exclusivos.
         </p>
@@ -1158,31 +1281,29 @@ function renderMural() {
       <section class="room-bar">
         <div class="room-fields">
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">SEU NOME</div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:var(--ink-muted);margin-bottom:3px;">SEU NOME</div>
             <input class="input-mini" value="${escapeHtml(state.userName)}"
               onchange="state.userName=this.value; localStorage.setItem('estrela_user', this.value);" />
           </div>
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">SALA DO GRUPO</div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:var(--ink-muted);margin-bottom:3px;">SALA DO GRUPO</div>
             <input class="input-mini" value="${escapeHtml(state.roomCode)}"
               oninput="state.roomCode=this.value.toUpperCase(); localStorage.setItem('estrela_room', state.roomCode); render();" />
           </div>
         </div>
-        <div style="font-size:12px; color:var(--ink-muted);">
-          Cada amigo pode duplicar um modelo, colocar suas fotos e enviar pelo WhatsApp.
+        <div style="font-size:12.5px; color:var(--ink-muted); max-width:340px;">
+          Duplique um modelo, coloque suas fotos em HD e envie direto no WhatsApp.
         </div>
       </section>
-
 
       <div class="section-head" style="flex-wrap:wrap; gap:8px;">
         <h2 class="section-title">Árvores do Grupo (${roomCards.length})</h2>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button class="btn btn-outline btn-sm" onclick="exportFullStudioBackup()">💾 Exportar Projeto Completo (JSON)</button>
-          <button class="btn btn-outline btn-sm" onclick="triggerImportBackup()">📂 Importar Backup</button>
+          <button class="btn btn-outline btn-sm" onclick="exportFullStudioBackup()">💾 Exportar Backup (.JSON)</button>
+          <button class="btn btn-outline btn-sm" onclick="triggerImportBackup()">📂 Importar</button>
           <button class="btn btn-gold btn-sm" onclick="state.antigravityModal=true; render();">🚀 Levar p/ Antigravity</button>
         </div>
       </div>
-
 
       <div class="cards-grid">
         ${roomCards.map(c => {
@@ -1191,7 +1312,7 @@ function renderMural() {
           return `
           <article class="gift-card">
             <div class="gift-card-cover">
-              <span class="gift-tag">Criado por ${escapeHtml(c.author || 'Amigo')}</span>
+              <span class="gift-tag">✨ Por ${escapeHtml(c.author || 'Amigo')}</span>
               <div class="gift-card-avatars">
                 <img src="${p1}" alt="" />
                 <img src="${p2}" alt="" />
@@ -1380,6 +1501,7 @@ function renderStage() {
 
   return `
   <div class="stage ${state.treeLit ? 'lit' : ''}">
+    <div class="aurora-glow"></div>
     <canvas id="snowCanvas"></canvas>
 
     <div class="stage-hud">
@@ -1412,13 +1534,12 @@ function renderStage() {
     <div class="night-hint">
       <p>Toque na estrela para acender a árvore</p>
       <svg width="48" height="44" viewBox="0 0 48 44" fill="none">
-        <path d="M12 38 C14 22 24 14 34 8" stroke="#f7d98c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
-        <path d="M27 7 L35 7 L33 15" stroke="#f7d98c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 38 C14 22 24 14 34 8" stroke="#fbe5aa" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+        <path d="M27 7 L35 7 L33 15" stroke="#fbe5aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
 
     <div class="tree-scene">
-      <!-- Watercolor distant pine silhouettes -->
       <svg class="bg-pines" viewBox="0 0 400 140" preserveAspectRatio="none">
         <path d="M0 140 L0 95 L22 55 L44 95 L68 45 L94 95 L125 60 L155 105 L245 105 L278 52 L310 96 L342 48 L374 96 L400 68 L400 140 Z" fill="#9fb6cc"/>
       </svg>
@@ -1426,10 +1547,10 @@ function renderStage() {
 
       <div class="tree-container">
         <button class="top-star-btn" onclick="handleStarTap()" title="${state.treeLit ? 'Abrir Carta da Estrela' : 'Acender a Árvore'}">
-          <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+          <svg width="72" height="72" viewBox="0 0 68 68" fill="none">
             <polygon points="34,4 42,24 64,26 47,40 52,61 34,50 16,61 21,40 4,26 26,24"
-              fill="#f7d98c" stroke="#d9a13b" stroke-width="2"/>
-            <polygon points="34,4 42,24 34,35" fill="#fff2c2"/>
+              fill="#fbe5aa" stroke="#d49b35" stroke-width="2"/>
+            <polygon points="34,4 42,24 34,35" fill="#fff6d6"/>
           </svg>
         </button>
 
@@ -1440,7 +1561,7 @@ function renderStage() {
           const unseen = !state.openedOrnaments.has(idx);
           return `
           <button class="ornament-node ${unseen ? 'unseen' : ''}"
-            style="left:${pos.x}%; top:${pos.y}%; transition-delay:${idx * 70}ms;"
+            style="left:${pos.x}%; top:${pos.y}%; transition-delay:${idx * 65}ms;"
             onclick="openOrnamentModal(${idx})">
             <img src="${o.photo}" alt="${escapeHtml(o.title)}" />
           </button>`;
@@ -1492,8 +1613,7 @@ function renderOrnamentModal(card) {
 }
 
 function renderStarLetterModal(card, elapsed) {
-  const paragraphs = (card.letterBody || '').split(/
-+/).filter(Boolean);
+  const paragraphs = (card.letterBody || '').split(/\n+/).filter(Boolean);
   const photo1 = card.ornaments[0] && card.ornaments[0].photo;
   const photo2 = card.ornaments[1] && card.ornaments[1].photo;
 
@@ -1501,8 +1621,8 @@ function renderStarLetterModal(card, elapsed) {
   <div class="stage-modal" onclick="if(event.target===this) closeStageModals()">
     <div class="letter-sheet">
       <button class="modal-close" onclick="closeStageModals()">✕</button>
-      <div style="font-size:34px;">⭐</div>
-      <div class="serif" style="font-style:italic; font-size:18px; color:var(--ink-muted); margin-top:4px;">
+      <div style="font-size:36px;">⭐</div>
+      <div class="serif" style="font-style:italic; font-size:19px; color:var(--ink-muted); margin-top:4px;">
         Nossa estrela brilha há
       </div>
 
@@ -1526,7 +1646,7 @@ function renderStarLetterModal(card, elapsed) {
         <span style="font-style:italic; font-size:12px;">desde ${elapsed.formattedDate}</span>
       </div>
 
-      <div class="serif" style="font-style:italic; font-size:20px; font-weight:700; color:var(--red);">
+      <div class="serif" style="font-style:italic; font-size:21px; font-weight:700; color:var(--red);">
         ${escapeHtml(card.letterTitle)}
       </div>
 
@@ -1534,9 +1654,9 @@ function renderStarLetterModal(card, elapsed) {
         <div class="envelope-box" onclick="state.envelopeOpened=true; render();">
           <div class="wax-seal">❤</div>
           <div style="font-size:12px; color:var(--ink-muted);">para</div>
-          <div class="script" style="font-size:30px; color:var(--ink); line-height:1.1;">${escapeHtml(card.recipientName)}</div>
+          <div class="script" style="font-size:32px; color:var(--ink); line-height:1.1;">${escapeHtml(card.recipientName)}</div>
           <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">com amor, de ${escapeHtml(card.senderName)}</div>
-          <div style="margin-top:10px; font-size:11.5px; font-weight:700; color:var(--red);">Toque no selo para abrir a carta</div>
+          <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--red);">Toque no selo para abrir a carta</div>
         </div>
       ` : `
         <div class="letter-body">
@@ -1545,7 +1665,7 @@ function renderStarLetterModal(card, elapsed) {
             ${i === 0 && photo1 ? `<div class="inline-polaroid"><img src="${photo1}" alt="" /></div>` : ''}
             ${i === 1 && photo2 ? `<div class="inline-polaroid" style="transform:rotate(1.8deg);"><img src="${photo2}" alt="" /></div>` : ''}
           `).join('')}
-          <div class="script" style="font-size:28px; color:var(--red); text-align:right; margin-top:14px;">
+          <div class="script" style="font-size:30px; color:var(--red); text-align:right; margin-top:14px;">
             Com amor, ${escapeHtml(card.senderName)}
           </div>
         </div>
@@ -1563,16 +1683,16 @@ function renderVoucherModal(card) {
     <div class="voucher-card">
       <button class="modal-close" onclick="closeStageModals()">✕</button>
       <span class="voucher-badge">VALE-PRESENTE Nº 0${idx + 1}</span>
-      <div style="margin:14px auto; width:160px; height:160px; border-radius:16px; overflow:hidden; border:3px solid #fff; box-shadow:0 8px 20px rgba(0,0,0,0.12);">
+      <div style="margin:14px auto; width:165px; height:165px; border-radius:18px; overflow:hidden; border:3px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,0.14);">
         <img src="${v.photo}" style="width:100%; height:100%; object-fit:cover;" alt="" />
       </div>
-      <h3 class="serif" style="font-size:26px; color:var(--red); font-style:italic; margin:0 0 6px;">
+      <h3 class="serif" style="font-size:27px; color:var(--red); font-style:italic; margin:0 0 6px;">
         ${escapeHtml(v.title)}
       </h3>
-      <p style="font-size:13.5px; color:var(--ink); line-height:1.45; margin:0 0 14px;">
+      <p style="font-size:13.5px; color:var(--ink); line-height:1.48; margin:0 0 14px;">
         ${escapeHtml(v.subtitle)}
       </p>
-      <div style="border-top:1px dashed var(--paper-border); padding-top:10px; font-size:12px; color:var(--ink-muted);">
+      <div style="border-top:1px dashed var(--paper-border); padding-top:11px; font-size:12px; color:var(--ink-muted);">
         Para <strong>${escapeHtml(card.recipientName)}</strong> • De <strong>${escapeHtml(card.senderName)}</strong><br/>
         <span style="color:var(--red); font-weight:700;">✨ Válido para sempre</span>
       </div>
@@ -1588,7 +1708,7 @@ function renderFinaleModal(card) {
       <button class="modal-close" onclick="state.finaleShown=false; render();">✕</button>
       <div style="font-size:28px; margin-bottom:4px;">🎄✨❤️</div>
       <h3 class="memory-title">Árvore Completa!</h3>
-      <div style="width:140px; height:140px; border-radius:50%; overflow:hidden; margin:10px auto; border:4px solid var(--red); box-shadow:0 8px 24px rgba(140,35,35,0.28);">
+      <div style="width:144px; height:144px; border-radius:50%; overflow:hidden; margin:10px auto; border:4px solid var(--red); box-shadow:0 10px 26px rgba(139,30,36,0.3);">
         <img src="${cover}" style="width:100%; height:100%; object-fit:cover;" alt="" />
       </div>
       <p class="memory-caption">
@@ -1627,64 +1747,11 @@ function renderShareModal() {
         </button>
       </div>
 
-      <div style="margin-top:14px; padding:10px 12px; background:var(--paper); border-radius:12px; font-size:12px; color:var(--ink-muted); line-height:1.45;">
+      <div style="margin-top:14px; padding:11px 13px; background:var(--paper); border-radius:13px; font-size:12px; color:var(--ink-muted); line-height:1.45;">
         <strong>💡 Dica para Link Público + QR Code:</strong> Se quiser um link curto (<code>https://...</code>) para gerar QR Code impresso, baixe o arquivo <code>.HTML</code> acima e arraste em <strong>app.netlify.com/drop</strong> (grátis em 10 segundos).
       </div>
     </div>
   </div>`;
-}
-
-
-function exportFullStudioBackup() {
-  const payload = {
-    app: 'EstrelaDoNatal',
-    exportedAt: new Date().toISOString(),
-    roomCode: state.roomCode,
-    userName: state.userName,
-    cards: state.cards
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `estrela-do-natal-projeto-completo-${Date.now()}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
-function triggerImportBackup() {
-  const input = document.getElementById('globalBackupInput');
-  input.value = '';
-  input.onchange = (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async (ev) => {
-      try {
-        const data = JSON.parse(ev.target.result);
-        const importedCards = Array.isArray(data) ? data : (data.cards || []);
-        if (!importedCards.length) {
-          alert('Nenhum cartão encontrado neste arquivo.');
-          return;
-        }
-        for (const c of importedCards) {
-          await dbSaveCard(c);
-          const idx = state.cards.findIndex(x => x.id === c.id);
-          if (idx >= 0) state.cards[idx] = c;
-          else state.cards.unshift(c);
-        }
-        if (data.roomCode) { state.roomCode = data.roomCode; localStorage.setItem('estrela_room', data.roomCode); }
-        render();
-        alert(`✅ ${importedCards.length} cartão(ões) importado(s) com todas as fotos e informações!`);
-      } catch (err) {
-        alert('Erro ao ler o arquivo de backup JSON.');
-      }
-    };
-    reader.readAsText(file);
-  };
-  input.click();
 }
 
 function renderAntigravityModal() {
@@ -1734,21 +1801,28 @@ function render() {
 }
 
 async function bootApp() {
-  if (EMBEDDED_GIFT_CARD) {
-    state.cards = [EMBEDDED_GIFT_CARD];
-    openStage(EMBEDDED_GIFT_CARD.id, true);
-    return;
-  }
+  try {
+    if (EMBEDDED_GIFT_CARD) {
+      state.cards = [EMBEDDED_GIFT_CARD];
+      openStage(EMBEDDED_GIFT_CARD.id, true);
+      return;
+    }
 
-  const saved = await dbGetAllCards();
-  if (saved && saved.length > 0) {
-    state.cards = saved.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  } else {
+    const saved = await dbGetAllCards();
+    if (saved && saved.length > 0) {
+      state.cards = saved.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    } else {
+      state.cards = DEMO_CARDS;
+      for (const c of DEMO_CARDS) await dbSaveCard(c);
+    }
+    state.activeCardId = state.cards[0].id;
+    render();
+  } catch (err) {
+    console.error('Boot error:', err);
     state.cards = DEMO_CARDS;
-    for (const c of DEMO_CARDS) await dbSaveCard(c);
+    state.activeCardId = DEMO_CARDS[0].id;
+    render();
   }
-  state.activeCardId = state.cards[0].id;
-  render();
 }
 
 bootApp();
