@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Estrela do Natal — Presente Interativo Colaborativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-night: #081226;
+    --bg-night-mid: #10203d;
+    --bg-day-top: #c8d8e8;
+    --bg-day-mid: #e6eef5;
+    --bg-snow: #f4f7fa;
+    --paper: #faf6ef;
+    --paper-border: #d9c9b2;
+    --red: #8c2323;
+    --red-bright: #b83333;
+    --gold: #d9a13b;
+    --gold-light: #f7d98c;
+    --green-tree: #1f4d36;
+    --ink: #2a2420;
+    --ink-muted: #6e635a;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper); color: var(--ink);
+    overflow-x: hidden;
+  }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .script { font-family: 'Dancing Script', cursive; }
+
+  /* STUDIO / MURAL SHELL */
+  .app-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 246, 239, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--paper-border);
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-star {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #8c2323, #b83333);
+    color: #f7d98c; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; box-shadow: 0 4px 12px rgba(140, 35, 35, 0.25);
+  }
+  .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--red); line-height: 1; }
+  .brand-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+  .btn {
+    border: none; border-radius: 999px; padding: 10px 16px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #8c2323, #a82b2b); color: #fff;
+    box-shadow: 0 6px 18px rgba(140, 35, 35, 0.26);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #d9a13b, #c28822); color: #fff;
+    box-shadow: 0 6px 18px rgba(217, 161, 59, 0.28);
+  }
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #1fa855, #15803d); color: #fff;
+    box-shadow: 0 6px 18px rgba(21, 128, 61, 0.26);
+  }
+  .btn-outline {
+    background: #fff; color: var(--ink); border: 1px solid var(--paper-border);
+  }
+  .btn-ghost { background: transparent; color: var(--ink-muted); padding: 8px 12px; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+  .container { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px 80px; }
+
+  /* HERO BANNER */
+  .hero-card {
+    background: radial-gradient(circle at top right, #18315c, #081226);
+    color: #fff; border-radius: 24px; padding: 24px 20px; margin-bottom: 22px;
+    position: relative; overflow: hidden; box-shadow: 0 16px 38px rgba(8, 18, 38, 0.22);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(247, 217, 140, 0.16); border: 1px solid rgba(247, 217, 140, 0.35);
+    color: var(--gold-light); padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700;
+    line-height: 1.12; margin: 12px 0 8px;
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-desc { font-size: 13.5px; color: rgba(255,255,255,0.82); line-height: 1.5; max-width: 560px; margin: 0 0 16px; }
+
+  /* ROOM BAR */
+  .room-bar {
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .room-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .input-mini {
+    border: 1px solid var(--paper-border); border-radius: 10px; padding: 7px 11px;
+    font-family: inherit; font-size: 13px; background: var(--paper); color: var(--ink);
+  }
+
+  /* CARDS GRID */
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 0; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .gift-card {
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 20px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 8px 24px rgba(42, 36, 32, 0.06);
+  }
+  .gift-card-cover {
+    height: 132px; background: linear-gradient(135deg, #10203d, #1f4d36);
+    position: relative; display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .gift-card-avatars { display: flex; align-items: center; }
+  .gift-card-avatars img {
+    width: 62px; height: 62px; border-radius: 50%; object-fit: cover;
+    border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .gift-card-avatars img + img { margin-left: -14px; }
+  .gift-tag {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.45); color: #fff; font-size: 10.5px; font-weight: 600;
+    padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .gift-card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .gift-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--red); margin: 0 0 4px; }
+  .gift-card-meta { font-size: 12px; color: var(--ink-muted); margin-bottom: 12px; }
+  .gift-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  .gift-card-actions .full { grid-column: 1 / -1; }
+
+  /* EDITOR */
+  .editor-wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 110px; }
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
+  .step-pill {
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 12px;
+    padding: 9px 6px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--ink-muted);
+    cursor: pointer;
+  }
+  .step-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .panel {
+    background: #fff; border: 1px solid var(--paper-border); border-radius: 20px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+  .panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--red); margin: 0 0 12px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+  .input, .textarea, .select {
+    width: 100%; border: 1px solid var(--paper-border); border-radius: 12px;
+    padding: 10px 12px; font-family: inherit; font-size: 14px; background: var(--paper); color: var(--ink);
+  }
+  .textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+  .ornament-edit-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px; border: 1px solid var(--paper-border); border-radius: 14px;
+    background: var(--paper); margin-bottom: 10px;
+  }
+  .thumb-btn {
+    width: 68px; height: 68px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    border: 3px solid var(--red); position: relative; cursor: pointer; background: #eee;
+  }
+  .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-btn span {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.35); color: #fff;
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .thumb-btn:hover span, .thumb-btn:active span { opacity: 1; }
+
+  .editor-footer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: rgba(250, 246, 239, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--paper-border); padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+
+  /* =========================================================
+     INTERACTIVE WATERCOLOR GIFT VIEWER (FULLSCREEN STAGE)
+     ========================================================= */
+  .stage {
+    position: fixed; inset: 0; z-index: 100; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    background: radial-gradient(circle at 50% 25%, #162c54 0%, #091326 65%, #050b17 100%);
+    transition: background 1.6s ease;
+    user-select: none;
+  }
+  .stage.lit {
+    background: linear-gradient(180deg, #b8cde0 0%, #dce7f0 48%, #eef3f7 76%, #f7f9fb 100%);
+  }
+  #snowCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  .stage-hud {
+    position: relative; z-index: 20; width: 100%; max-width: 480px;
+    padding: 14px 16px 0; text-align: center;
+  }
+  .hud-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .hud-pill {
+    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer;
+  }
+  .stage.lit .hud-pill {
+    background: rgba(255,255,255,0.75); color: var(--ink); border-color: rgba(140,35,35,0.18);
+  }
+  .couple-heading {
+    font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; font-style: italic;
+    color: #fff; margin: 4px 0 2px; text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    transition: color 1.2s ease, text-shadow 1.2s ease;
+  }
+  .stage.lit .couple-heading { color: var(--red); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+  .surprise-counter {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px;
+    color: rgba(255,255,255,0.88); margin: 0;
+    transition: color 1.2s ease;
+  }
+  .stage.lit .surprise-counter { color: #4a403a; }
+
+  /* NIGHT INTRO PROMPT */
+  .night-hint {
+    position: absolute; top: 35%; left: 50%; transform: translateX(-50%);
+    z-index: 18; text-align: center; pointer-events: none; width: 260px;
+    transition: opacity 0.6s ease;
+  }
+  .stage.lit .night-hint { opacity: 0; }
+  .night-hint p {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px;
+    color: var(--gold-light); margin: 0 0 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+
+  /* TREE ASSEMBLY */
+  .tree-scene {
+    position: relative; z-index: 10; width: 100%; max-width: 430px; height: 74vh; max-height: 640px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding-bottom: 18px;
+  }
+  .bg-pines {
+    position: absolute; bottom: 52px; left: 0; right: 0; height: 140px;
+    opacity: 0; transition: opacity 1.6s ease; pointer-events: none; z-index: 1;
+  }
+  .stage.lit .bg-pines { opacity: 0.55; }
+  .snow-ground {
+    position: absolute; bottom: 0; left: -10%; right: -10%; height: 78px;
+    background: linear-gradient(180deg, #e5edf4 0%, #ffffff 100%);
+    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
+    opacity: 0; transition: opacity 1.4s ease; z-index: 2;
+  }
+  .stage.lit .snow-ground { opacity: 1; }
+
+  .tree-container {
+    position: relative; width: 340px; height: 470px; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tree-svg {
+    width: 100%; height: 100%;
+    filter: brightness(0.28) saturate(0.5) drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+    transform: scale(0.95);
+    transition: filter 1.4s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage.lit .tree-svg {
+    filter: brightness(1) saturate(1.08) drop-shadow(0 14px 24px rgba(26, 48, 36, 0.25));
+    transform: scale(1);
+  }
+
+  /* TOP STAR BUTTON */
+  .top-star-btn {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 74px; height: 74px; border: none; background: transparent; cursor: pointer;
+    z-index: 25; display: flex; align-items: center; justify-content: center;
+    animation: starPulse 2.2s infinite ease-in-out;
+  }
+  @keyframes starPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 12px rgba(247, 217, 140, 0.85)); }
+    50% { transform: translateX(-50%) scale(1.11); filter: drop-shadow(0 0 24px rgba(247, 217, 140, 1)); }
+  }
+
+  /* PHOTO ORNAMENTS ON TREE */
+  .ornament-node {
+    position: absolute; width: 46px; height: 46px; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border: 2.5px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.32), 0 0 0 2px var(--red);
+    overflow: hidden; cursor: pointer; z-index: 15; background: #fff; padding: 0;
+    opacity: 0; pointer-events: none;
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+  }
+  .stage.lit .ornament-node {
+    opacity: 1; pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .ornament-node.unseen { animation: ornamentGlow 2.4s infinite ease-in-out; }
+  @keyframes ornamentGlow {
+    0%, 100% { box-shadow: 0 4px 12px rgba(0,0,0,0.32), 0 0 0 2px var(--red), 0 0 10px rgba(247,217,140,0.6); }
+    50% { box-shadow: 0 4px 14px rgba(0,0,0,0.38), 0 0 0 2.5px var(--gold), 0 0 18px rgba(247,217,140,1); }
+  }
+  .ornament-node img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* GIFT BOXES AT BASE */
+  .gifts-row {
+    position: relative; z-index: 16; display: flex; align-items: flex-end; justify-content: center;
+    gap: 10px; margin-top: -26px; opacity: 0; transform: translateY(14px);
+    transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+  }
+  .stage.lit .gifts-row { opacity: 1; transform: translateY(0); }
+  .gift-box-btn {
+    border: none; background: transparent; padding: 0; cursor: pointer;
+    position: relative; transition: transform 0.2s ease;
+  }
+  .gift-box-btn:hover { transform: translateY(-4px) scale(1.04); }
+  .gift-box-btn.unseen { animation: giftBounce 2.6s infinite ease-in-out; }
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* MODALS INSIDE STAGE */
+  .stage-modal {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(12, 18, 32, 0.72); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+    border-radius: 50%; border: 1px solid var(--paper-border); background: #fff;
+    color: var(--ink); font-size: 16px; cursor: pointer; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ORNAMENT POLAROID CARD */
+  .memory-card {
+    background: var(--paper); border: 1px solid var(--paper-border); border-radius: 22px;
+    width: 100%; max-width: 370px; padding: 18px 18px 20px; position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45); text-align: center;
+    animation: cardSpinIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes cardSpinIn {
+    0% { opacity: 0; transform: scale(0.72) rotateY(-40deg); }
+    100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+  }
+  .memory-photo-frame {
+    background: #fff; padding: 10px 10px 14px; border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1); margin-bottom: 14px;
+  }
+  .memory-photo-frame img {
+    width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 8px; display: block;
+  }
+  .memory-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; font-style: italic;
+    color: var(--red); margin: 0 0 6px;
+  }
+  .memory-caption { font-size: 14px; color: var(--ink); line-height: 1.5; margin: 0 0 14px; }
+  .memory-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+  /* STAR LETTER & ENVELOPE */
+  .letter-sheet {
+    background: var(--paper); border: 2px solid var(--paper-border); border-radius: 22px;
+    width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto;
+    padding: 24px 20px 28px; position: relative; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .counter-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 12px 0 6px; padding: 12px 6px;
+    border-top: 1px solid var(--paper-border); border-bottom: 1px solid var(--paper-border);
+  }
+  .counter-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .counter-lbl { font-size: 10px; letter-spacing: 1.5px; color: var(--red); font-weight: 700; margin-top: 4px; }
+
+  .envelope-box {
+    margin: 18px auto 6px; background: #f2eadc;
+    border: 3px dashed var(--red); border-radius: 14px; padding: 20px 16px;
+    position: relative; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+  .envelope-box:hover { transform: scale(1.02); }
+  .wax-seal {
+    width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 10px;
+    background: radial-gradient(circle at 30% 30%, #c93b3b, #7a1818);
+    color: #f7d98c; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 4px 12px rgba(122, 24, 24, 0.45);
+  }
+  .letter-body { text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.62; color: var(--ink); margin-top: 14px; }
+  .letter-body p:first-of-type::first-letter {
+    float: left; font-size: 52px; line-height: 0.85; padding-right: 8px; padding-top: 4px;
+    color: var(--red); font-weight: 700;
+  }
+  .inline-polaroid {
+    background: #fff; padding: 8px 8px 22px; border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14); margin: 14px auto; max-width: 240px;
+    transform: rotate(-1.5deg);
+  }
+  .inline-polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+
+  /* VOUCHER CARD */
+  .voucher-card {
+    background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+    border: 2px solid var(--gold); border-radius: 20px;
+    width: 100%; max-width: 370px; padding: 22px 18px; position: relative; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .voucher-badge {
+    display: inline-block; background: var(--red); color: #fff; font-size: 10.5px;
+    font-weight: 700; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 999px;
+  }
+
+  /* SHARE MODAL */
+  .share-sheet {
+    background: #fff; border-radius: 22px; width: 100%; max-width: 440px;
+    padding: 22px 18px; position: relative; max-height: 90vh; overflow-y: auto;
+  }
+  .wa-preview {
+    background: #e7ffdb; border-radius: 14px; padding: 12px; margin: 12px 0;
+    border-left: 4px solid #25d366; font-size: 13px; color: #111b21;
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<!-- Global persistent file inputs so mobile gallery never drops state -->
+<input type="file" id="globalSinglePhotoInput" accept="image/*" style="display:none" />
+<input type="file" id="globalMultiPhotoInput" accept="image/*" multiple style="display:none" />
+<input type="file" id="globalBackupInput" accept=".json,application/json" style="display:none" />
+
+<script>
+// =========================================================================
+// SAMPLE SVG ARTWORKS (HIGH-CRISP DEFAULT ROMANTIC & FESTIVE ILLUSTRATIONS)
+// =========================================================================
+function makeArtDataUri(title, c1, c2, emoji) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="600" height="600" fill="url(#g)"/>
+    <circle cx="300" cy="250" r="145" fill="rgba(255,255,255,0.14)"/>
+    <text x="300" y="285" font-size="135" text-anchor="middle">${emoji}</text>
+    <text x="300" y="455" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#ffffff" text-anchor="middle">${title}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+const ART = {
+  roses: makeArtDataUri('Nossas Rosas', '#8c2323', '#c94a4a', '🌹'),
+  start: makeArtDataUri('O Começo', '#162c54', '#2e5894', '✨'),
+  concert: makeArtDataUri('Nosso Show', '#3b1d5e', '#7b3fa1', '🎶'),
+  trip: makeArtDataUri('Nossa Viagem', '#1b4d3e', '#32826a', '✈️'),
+  dinner: makeArtDataUri('Jantar Especial', '#7a3b18', '#c26d2d', '🕯️'),
+  hug: makeArtDataUri('Sempre Juntos', '#6e1e3a', '#b33963', '❤️'),
+  perfume: makeArtDataUri('Vale Perfume', '#8c2323', '#d9a13b', '🎁'),
+  shopping: makeArtDataUri('Vale Compras', '#1f4d36', '#d9a13b', '🛍️')
+};
+
+const ORNAMENT_POSITIONS = [
+  { x: 50, y: 21 },
+  { x: 40, y: 34 }, { x: 60, y: 34 },
+  { x: 32, y: 48 }, { x: 50, y: 50 }, { x: 68, y: 48 },
+  { x: 28, y: 63 }, { x: 44, y: 65 }, { x: 62, y: 64 }, { x: 74, y: 63 },
+  { x: 22, y: 78 }, { x: 38, y: 79 }, { x: 54, y: 78 }, { x: 70, y: 79 }, { x: 80, y: 77 }
+];
+
+const DEMO_CARDS = [
+  {
+    id: 'demo-vitoria-victor',
+    roomCode: 'NATAL-AMIGOS',
+    author: 'Victor',
+    coupleNames: 'Vitória & Victor',
+    recipientName: 'Vitória',
+    senderName: 'Victor',
+    startDate: '2023-03-14',
+    musicTheme: 'christmas-bells',
+    letterTitle: 'Victor deixou uma carta para você',
+    letterBody: 'Desde que você entrou na minha vida, cada dia ganhou mais luz, mais risadas e mais sentido. Montei essa árvore com algumas das nossas lembranças favoritas para lembrar o quanto eu amo construir cada capítulo ao seu lado.\n\nQue este Natal seja apenas mais um de infinitos que vamos celebrar juntos. Feliz Natal, meu amor!',
+    ornaments: [
+      { id: 'o1', title: 'O começo de tudo', caption: 'O dia em que a nossa história começou e mudou tudo para melhor.', photo: ART.start },
+      { id: 'o2', title: 'As rosas', caption: 'Porque você merece flores em todos os momentos da vida.', photo: ART.roses },
+      { id: 'o3', title: 'Nosso show', caption: 'Cantando juntos como se não houvesse amanhã.', photo: ART.concert },
+      { id: 'o4', title: 'Nossa viagem', caption: 'Cada lugar fica inesquecível quando estou com você.', photo: ART.trip },
+      { id: 'o5', title: 'Noite especial', caption: 'O jantar mais gostoso é sempre na sua companhia.', photo: ART.dinner },
+      { id: 'o6', title: 'Meu porto seguro', caption: 'Te amo hoje, amanhã e para sempre.', photo: ART.hug }
+    ],
+    vouchers: [
+      { id: 'v1', title: 'Vale Perfume Favorito', subtitle: 'Válido para escolher qualquer perfume na loja que você quiser!', photo: ART.perfume },
+      { id: 'v2', title: 'Vale Jantar Romântico', subtitle: 'Uma noite inteira por minha conta no seu restaurante preferido.', photo: ART.dinner }
+    ],
+    updatedAt: Date.now()
+  }
+];
+
+// =========================================================================
+// INDEXEDDB PERSISTENCE (UNLIMITED HIGH-RES PHOTO STORAGE)
+// =========================================================================
+const DB_NAME = 'EstrelaNatalStudioDB';
+const STORE_NAME = 'cards';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbGetAllCards() {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    return [];
+  }
+}
+
+async function dbSaveCard(card) {
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(card);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {
+    console.warn('IndexedDB save fallback:', e);
+  }
+}
+
+async function dbDeleteCard(id) {
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+}
+
+// =========================================================================
+// HIGH-DEFINITION IMAGE COMPRESSOR (1080PX @ 92% QUALITY)
+// =========================================================================
+function processHighResImage(file, maxDim = 1080, quality = 0.92) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// =========================================================================
+// WEB AUDIO FESTIVE CHIME SYNTHESIZER
+// =========================================================================
+let audioCtx = null;
+let musicTimer = null;
+let isMuted = false;
+
+function startChristmasMelody(theme = 'christmas-bells') {
+  stopChristmasMelody();
+  if (isMuted) return;
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const melodies = {
+      'christmas-bells': [
+        [261.63, 0.35], [349.23, 0.35], [349.23, 0.2], [392.00, 0.2], [349.23, 0.2], [329.63, 0.2],
+        [293.66, 0.35], [293.66, 0.35], [293.66, 0.35], [392.00, 0.35], [392.00, 0.2], [440.00, 0.2],
+        [392.00, 0.2], [349.23, 0.2], [329.63, 0.35], [261.63, 0.35], [261.63, 0.35], [440.00, 0.35],
+        [440.00, 0.2], [493.88, 0.2], [440.00, 0.2], [392.00, 0.2], [349.23, 0.35], [293.66, 0.35]
+      ],
+      'silent-night': [
+        [392.00, 0.5], [440.00, 0.25], [392.00, 0.35], [329.63, 0.7],
+        [392.00, 0.5], [440.00, 0.25], [392.00, 0.35], [329.63, 0.7],
+        [587.33, 0.5], [587.33, 0.35], [493.88, 0.7],
+        [523.25, 0.5], [523.25, 0.35], [392.00, 0.7]
+      ]
+    };
+    const seq = melodies[theme] || melodies['christmas-bells'];
+    let idx = 0;
+
+    function playNext() {
+      if (isMuted || !audioCtx) return;
+      const [freq, dur] = seq[idx % seq.length];
+      idx++;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur * 1.45);
+      musicTimer = setTimeout(playNext, dur * 1150);
+    }
+    playNext();
+  } catch (e) {}
+}
+
+function stopChristmasMelody() {
+  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+}
+
+// =========================================================================
+// APPLICATION STATE
+// =========================================================================
+const state = {
+  view: 'mural', // 'mural' | 'editor' | 'stage'
+  giftOnlyMode: false,
+  roomCode: localStorage.getItem('estrela_room') || 'NATAL-AMIGOS',
+  userName: localStorage.getItem('estrela_user') || 'Victor',
+  cards: [],
+  activeCardId: null,
+  editorStep: 1,
+  saveStatus: 'Salvo no dispositivo',
+  treeLit: false,
+  openedOrnaments: new Set(),
+  openedVouchers: new Set(),
+  activeOrnamentIdx: null,
+  activeVoucherIdx: null,
+  starModalOpen: false,
+  envelopeOpened: false,
+  finaleShown: false,
+  shareCardId: null,
+  antigravityModal: false
+};
+
+const EMBEDDED_GIFT_CARD = window.__EMBEDDED_GIFT_CARD__ || null;
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getActiveCard() {
+  return state.cards.find(c => c.id === state.activeCardId) || state.cards[0];
+}
+
+// =========================================================================
+// STANDALONE PORTABLE GIFT EXPORTER (.HTML FOR WHATSAPP / OFFLINE / WEB)
+// =========================================================================
+function buildStandaloneGiftHtml(card) {
+  const safeJson = JSON.stringify(card).replace(/<\//g, '<\\/');
+  const currentDocHtml = document.documentElement.outerHTML;
+  const injection = `<script>window.__EMBEDDED_GIFT_CARD__ = ${safeJson};<\/script>`;
+  return '<!DOCTYPE html>\n' + currentDocHtml.replace('<script>', injection + '\n<script>');
+}
+
+function downloadStandaloneGift(cardId) {
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  const html = buildStandaloneGiftHtml(card);
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const slug = (card.coupleNames || 'presente').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const filename = `feliz-natal-${slug}.html`;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function shareStandaloneGiftWhatsApp(cardId) {
+  const card = state.cards.find(c => c.id === cardId);
+  if (!card) return;
+  const html = buildStandaloneGiftHtml(card);
+  const slug = (card.coupleNames || 'presente').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const filename = `feliz-natal-${slug}.html`;
+  const file = new File([html], filename, { type: 'text/html' });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        title: `Feliz Natal, ${card.recipientName}! 🎄✨`,
+        text: `Montei uma Árvore de Natal interativa especial para você! Toque no arquivo para abrir no navegador 🎄❤️`,
+        files: [file]
+      });
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  downloadStandaloneGift(cardId);
+  alert(`Arquivo "${filename}" baixado! Agora basta anexar esse arquivo na conversa do WhatsApp para ${card.recipientName} abrir no celular.`);
+}
+
+// =========================================================================
+// TIME COUNTER CALCULATION
+// =========================================================================
+function getElapsedBreakdown(dateStr) {
+  const start = new Date((dateStr || '2023-03-14') + 'T00:00:00');
+  const now = new Date();
+
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+  if (years < 0) { years = 0; months = 0; days = 0; }
+
+  const hrs = String(now.getHours()).padStart(2, '0');
+  const mins = String(now.getMinutes()).padStart(2, '0');
+  const secs = String(now.getSeconds()).padStart(2, '0');
+
+  const formattedDate = start.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return { years, months, days, clock: `${hrs}:${mins}:${secs}`, formattedDate };
+}
+
+let clockInterval = null;
+function startLiveClock() {
+  if (clockInterval) clearInterval(clockInterval);
+  clockInterval = setInterval(() => {
+    const el = document.getElementById('liveClockSpan');
+    const card = getActiveCard();
+    if (el && card) {
+      el.textContent = getElapsedBreakdown(card.startDate).clock;
+    }
+  }, 1000);
+}
+
+// =========================================================================
+// SNOW CANVAS ANIMATION
+// =========================================================================
+let snowAnimId = null;
+function initSnowCanvas() {
+  if (snowAnimId) cancelAnimationFrame(snowAnimId);
+  const canvas = document.getElementById('snowCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  const flakes = Array.from({ length: 75 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2.8 + 1,
+    vy: Math.random() * 1.1 + 0.35,
+    vx: (Math.random() - 0.5) * 0.5,
+    alpha: Math.random() * 0.65 + 0.25
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    const speedMult = state.treeLit ? 1.6 : 0.7;
+    for (const f of flakes) {
+      f.y += f.vy * speedMult;
+      f.x += f.vx;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      if (f.x > w) f.x = 0;
+      if (f.x < 0) f.x = w;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+      ctx.fill();
+    }
+    snowAnimId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// =========================================================================
+// ACTIONS & MUTATIONS
+// =========================================================================
+async function persistCard(card) {
+  card.updatedAt = Date.now();
+  state.saveStatus = 'Salvando...';
+  await dbSaveCard(card);
+  state.saveStatus = '✓ Salvo automaticamente';
+  const badge = document.getElementById('saveStatusBadge');
+  if (badge) badge.textContent = state.saveStatus;
+}
+
+function createNewCard(preset = 'couple') {
+  const presets = {
+    couple: {
+      coupleNames: `${state.userName} & Amor`,
+      recipientName: 'Meu Amor',
+      senderName: state.userName,
+      letterTitle: `${state.userName} deixou uma carta para você`,
+      letterBody: 'Cada momento ao seu lado transforma dias comuns em memórias que eu quero guardar para sempre. Que o nosso Natal seja cheio de carinho, paz e sonhos realizados.\n\nTe amo muito!'
+    },
+    family: {
+      coupleNames: `Família ${state.userName}`,
+      recipientName: 'Família',
+      senderName: state.userName,
+      letterTitle: `Uma mensagem de Natal de ${state.userName}`,
+      letterBody: 'Obrigado por serem meu abrigo, minha alegria e minha maior inspiração todos os anos. Mesmo nos dias corridos, vocês são o meu melhor presente.\n\nFeliz Natal para todos nós!'
+    },
+    friend: {
+      coupleNames: `${state.userName} & Amizade`,
+      recipientName: 'Meu Amigo(a)',
+      senderName: state.userName,
+      letterTitle: `${state.userName} preparou uma surpresa para você`,
+      letterBody: 'Amizade de verdade é aquela que torna qualquer fase mais leve. Separei algumas fotos nossas para agradecer por estar sempre por perto.\n\nFeliz Natal e um ano novo incrível!'
+    }
+  };
+  const p = presets[preset] || presets.couple;
+  const newCard = {
+    id: 'card-' + Date.now(),
+    roomCode: state.roomCode,
+    author: state.userName,
+    coupleNames: p.coupleNames,
+    recipientName: p.recipientName,
+    senderName: p.senderName,
+    startDate: '2024-01-01',
+    musicTheme: 'christmas-bells',
+    letterTitle: p.letterTitle,
+    letterBody: p.letterBody,
+    ornaments: [
+      { id: 'o1', title: 'Momento Especial', caption: 'Uma lembrança que mora no coração.', photo: ART.start },
+      { id: 'o2', title: 'Sorriso Inesquecível', caption: 'Dias felizes que quero repetir mil vezes.', photo: ART.roses },
+      { id: 'o3', title: 'Nossa Sintonia', caption: 'Sempre juntos em cada conquista.', photo: ART.hug }
+    ],
+    vouchers: [
+      { id: 'v1', title: 'Vale Surpresa Especial', subtitle: 'Válido para um presente ou passeio escolhido por você!', photo: ART.perfume }
+    ],
+    updatedAt: Date.now()
+  };
+  state.cards.unshift(newCard);
+  persistCard(newCard);
+  openEditor(newCard.id);
+}
+
+function duplicateCard(cardId) {
+  const orig = state.cards.find(c => c.id === cardId);
+  if (!orig) return;
+  const copy = JSON.parse(JSON.stringify(orig));
+  copy.id = 'card-' + Date.now();
+  copy.author = state.userName;
+  copy.roomCode = state.roomCode;
+  copy.coupleNames = orig.coupleNames + ' (Cópia)';
+  state.cards.unshift(copy);
+  persistCard(copy);
+  render();
+}
+
+async function deleteCard(cardId) {
+  if (state.cards.length <= 1) {
+    alert('Mantenha pelo menos 1 cartão no mural.');
+    return;
+  }
+  if (!confirm('Deseja excluir este cartão?')) return;
+  state.cards = state.cards.filter(c => c.id !== cardId);
+  await dbDeleteCard(cardId);
+  render();
+}
+
+function openEditor(cardId, step = 1) {
+  stopChristmasMelody();
+  state.activeCardId = cardId;
+  state.editorStep = step;
+  state.view = 'editor';
+  render();
+}
+
+function openStage(cardId, giftMode = false) {
+  state.activeCardId = cardId;
+  state.giftOnlyMode = giftMode;
+  state.view = 'stage';
+  state.treeLit = false;
+  state.openedOrnaments = new Set();
+  state.openedVouchers = new Set();
+  state.activeOrnamentIdx = null;
+  state.activeVoucherIdx = null;
+  state.starModalOpen = false;
+  state.envelopeOpened = false;
+  state.finaleShown = false;
+  render();
+  setTimeout(initSnowCanvas, 40);
+  startLiveClock();
+}
+
+function backToMural() {
+  stopChristmasMelody();
+  state.view = 'mural';
+  render();
+}
+
+// =========================================================================
+// PHOTO UPLOAD TRIGGERS (SINGLE & MULTIPLE HIGH-RES)
+// =========================================================================
+function triggerSinglePhoto(targetType, index) {
+  const input = document.getElementById('globalSinglePhotoInput');
+  input.value = '';
+  input.onchange = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const card = getActiveCard();
+    if (!card) return;
+    const hdDataUrl = await processHighResImage(file, 1080, 0.92);
+    if (targetType === 'ornament' && card.ornaments[index]) {
+      card.ornaments[index].photo = hdDataUrl;
+    } else if (targetType === 'voucher' && card.vouchers[index]) {
+      card.vouchers[index].photo = hdDataUrl;
+    }
+    await persistCard(card);
+    render();
+  };
+  input.click();
+}
+
+function triggerMultiOrnamentPhotos() {
+  const input = document.getElementById('globalMultiPhotoInput');
+  input.value = '';
+  input.onchange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const card = getActiveCard();
+    if (!card) return;
+    for (const f of files) {
+      if (card.ornaments.length >= 15) break;
+      const hdDataUrl = await processHighResImage(f, 1080, 0.92);
+      card.ornaments.push({
+        id: 'o-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title: `Lembrança #${card.ornaments.length + 1}`,
+        caption: 'Um momento especial guardado na nossa árvore.',
+        photo: hdDataUrl
+      });
+    }
+    await persistCard(card);
+    render();
+  };
+  input.click();
+}
+
+// =========================================================================
+// STAGE INTERACTIONS
+// =========================================================================
+function handleStarTap() {
+  const card = getActiveCard();
+  if (!state.treeLit) {
+    state.treeLit = true;
+    startChristmasMelody(card.musicTheme);
+    render();
+    setTimeout(initSnowCanvas, 30);
+  } else {
+    state.starModalOpen = true;
+    render();
+  }
+}
+
+function openOrnamentModal(idx) {
+  state.activeOrnamentIdx = idx;
+  state.openedOrnaments.add(idx);
+  render();
+}
+
+function openVoucherModal(idx) {
+  state.activeVoucherIdx = idx;
+  state.openedVouchers.add(idx);
+  render();
+}
+
+function closeStageModals() {
+  const card = getActiveCard();
+  state.activeOrnamentIdx = null;
+  state.activeVoucherIdx = null;
+  state.starModalOpen = false;
+
+  const totalSurprises = card.ornaments.length + card.vouchers.length;
+  const openedCount = state.openedOrnaments.size + state.openedVouchers.size;
+  if (state.treeLit && totalSurprises > 0 && openedCount >= totalSurprises && !state.finaleShown) {
+    state.finaleShown = true;
+  }
+  render();
+}
+
+// =========================================================================
+// WATERCOLOR TREE SVG RENDERER
+// =========================================================================
+function renderWatercolorTreeSvg() {
+  return `
+  <svg class="tree-svg" viewBox="0 0 360 490" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="treeGlow" cx="50%" cy="45%" r="50%">
+        <stop offset="0%" stop-color="#ffe799" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#ffe799" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="boughDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#275c3f"/>
+        <stop offset="55%" stop-color="#1b452f"/>
+        <stop offset="100%" stop-color="#112e1f"/>
+      </linearGradient>
+      <linearGradient id="boughLight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3a7d58"/>
+        <stop offset="100%" stop-color="#1e4d34"/>
+      </linearGradient>
+      <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#4a2e1b"/>
+        <stop offset="50%" stop-color="#6b442a"/>
+        <stop offset="100%" stop-color="#3b2314"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Warm aura behind lit tree -->
+    <circle cx="180" cy="240" r="175" fill="url(#treeGlow)"/>
+
+    <!-- Trunk -->
+    <path d="M162 405 L198 405 L205 468 L155 468 Z" fill="url(#trunkGrad)"/>
+
+    <!-- Layered watercolor pine tiers -->
+    <path d="M180 315 C115 325 58 375 34 415 C95 425 145 418 180 412 C215 418 265 425 326 415 C302 375 245 325 180 315 Z" fill="url(#boughDark)"/>
+    <path d="M180 245 C120 258 72 305 52 348 C108 358 148 350 180 345 C212 350 252 358 308 348 C288 305 240 258 180 245 Z" fill="url(#boughLight)"/>
+    <path d="M180 175 C130 188 88 232 72 275 C120 284 152 278 180 272 C208 278 240 284 288 275 C272 232 230 188 180 175 Z" fill="url(#boughDark)"/>
+    <path d="M180 112 C142 124 110 162 96 202 C134 210 160 205 180 200 C200 205 226 210 264 202 C250 162 218 124 180 112 Z" fill="url(#boughLight)"/>
+    <path d="M180 54 C155 68 134 98 124 132 C150 138 168 135 180 132 C192 135 210 138 236 132 C226 98 205 68 180 54 Z" fill="url(#boughDark)"/>
+
+    <!-- Red beaded garlands -->
+    <path d="M132 134 Q180 156 228 134" stroke="#b83333" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M104 202 Q180 232 256 202" stroke="#b83333" stroke-width="3.2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M80 274 Q180 310 280 274" stroke="#b83333" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <path d="M56 348 Q180 388 304 348" stroke="#b83333" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+    <!-- Warm fairy lights -->
+    <g fill="#ffe89e">
+      <circle cx="155" cy="112" r="3.5"/><circle cx="204" cy="118" r="3.5"/>
+      <circle cx="128" cy="176" r="4"/><circle cx="178" cy="184" r="4"/><circle cx="232" cy="174" r="4"/>
+      <circle cx="105" cy="246" r="4.2"/><circle cx="154" cy="256" r="4.2"/><circle cx="208" cy="252" r="4.2"/><circle cx="256" cy="244" r="4.2"/>
+      <circle cx="82" cy="318" r="4.5"/><circle cx="136" cy="330" r="4.5"/><circle cx="192" cy="328" r="4.5"/><circle cx="246" cy="326" r="4.5"/><circle cx="282" cy="316" r="4.5"/>
+      <circle cx="64" cy="392" r="4.5"/><circle cx="122" cy="402" r="4.5"/><circle cx="180" cy="404" r="4.5"/><circle cx="238" cy="400" r="4.5"/><circle cx="296" cy="390" r="4.5"/>
+    </g>
+  </svg>`;
+}
+
+function renderGiftBoxSvg(idx) {
+  const palettes = [
+    { box: '#9e2a2b', ribbon: '#f7d98c', w: 54, h: 48 },
+    { box: '#2b4c7e', ribbon: '#c93b3b', w: 66, h: 56 },
+    { box: '#d99b9b', ribbon: '#ffffff', w: 74, h: 62 },
+    { box: '#5e3a58', ribbon: '#f7d98c', w: 62, h: 52 }
+  ];
+  const p = palettes[idx % palettes.length];
+  return `
+  <svg width="${p.w}" height="${p.h}" viewBox="0 0 80 72" fill="none">
+    <rect x="10" y="22" width="60" height="46" rx="5" fill="${p.box}"/>
+    <rect x="6" y="14" width="68" height="12" rx="4" fill="${p.box}" filter="brightness(1.1)"/>
+    <rect x="35" y="14" width="10" height="54" fill="${p.ribbon}"/>
+    <path d="M40 14 C28 2 16 8 24 16 C30 18 37 15 40 14 Z" fill="${p.ribbon}"/>
+    <path d="M40 14 C52 2 64 8 56 16 C50 18 43 15 40 14 Z" fill="${p.ribbon}"/>
+  </svg>`;
+}
+
+// =========================================================================
+// RENDER VIEWS
+// =========================================================================
+function renderMural() {
+  const roomCards = state.cards.filter(c =>
+    !state.roomCode.trim() || (c.roomCode || '').toUpperCase() === state.roomCode.trim().toUpperCase()
+  );
+
+  return `
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-star">★</div>
+        <div>
+          <div class="brand-title">Estrela do Natal</div>
+          <div class="brand-sub">Cartão Interativo Colaborativo</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="createNewCard('couple')">+ Criar Minha Árvore</button>
+    </header>
+
+    <main class="container">
+      <section class="hero-card">
+        <span class="hero-badge">🎄 Projeto Colaborativo de Natal</span>
+        <h1 class="hero-title">Um Natal especial <em>com presentes para abrir.</em></h1>
+        <p class="hero-desc">
+          Cada bola na árvore guarda uma foto em alta definição e uma lembrança, a estrela acende a noite com a sua carta e o contador do casal, e os pacotes aos pés da árvore escondem Vales-Presente exclusivos.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-gold" onclick="createNewCard('couple')">💑 Modelo Casal</button>
+          <button class="btn btn-outline" onclick="createNewCard('family')">👨‍👩‍👧‍👦 Modelo Família</button>
+          <button class="btn btn-outline" onclick="createNewCard('friend')">🥂 Modelo Amigos</button>
+        </div>
+      </section>
+
+      <section class="room-bar">
+        <div class="room-fields">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">SEU NOME</div>
+            <input class="input-mini" value="${escapeHtml(state.userName)}"
+              onchange="state.userName=this.value; localStorage.setItem('estrela_user', this.value);" />
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">SALA DO GRUPO</div>
+            <input class="input-mini" value="${escapeHtml(state.roomCode)}"
+              oninput="state.roomCode=this.value.toUpperCase(); localStorage.setItem('estrela_room', state.roomCode); render();" />
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--ink-muted);">
+          Cada amigo pode duplicar um modelo, colocar suas fotos e enviar pelo WhatsApp.
+        </div>
+      </section>
+
+      <div class="section-head" style="flex-wrap:wrap; gap:8px;">
+        <h2 class="section-title">Árvores do Grupo (${roomCards.length})</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="exportFullStudioBackup()">💾 Exportar Projeto Completo (JSON)</button>
+          <button class="btn btn-outline btn-sm" onclick="triggerImportBackup()">📂 Importar Backup</button>
+          <button class="btn btn-gold btn-sm" onclick="state.antigravityModal=true; render();">🚀 Levar p/ Antigravity</button>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        ${roomCards.map(c => {
+          const p1 = (c.ornaments[0] && c.ornaments[0].photo) || ART.start;
+          const p2 = (c.ornaments[1] && c.ornaments[1].photo) || ART.roses;
+          return `
+          <article class="gift-card">
+            <div class="gift-card-cover">
+              <span class="gift-tag">Criado por ${escapeHtml(c.author || 'Amigo')}</span>
+              <div class="gift-card-avatars">
+                <img src="${p1}" alt="" />
+                <img src="${p2}" alt="" />
+              </div>
+            </div>
+            <div class="gift-card-body">
+              <h3 class="gift-card-title">${escapeHtml(c.coupleNames)}</h3>
+              <div class="gift-card-meta">
+                Para <strong>${escapeHtml(c.recipientName)}</strong> • ${c.ornaments.length} bolas • ${c.vouchers.length} vales
+              </div>
+              <div class="gift-card-actions">
+                <button class="btn btn-primary full" onclick="openStage('${c.id}', false)">🎄 Abrir Árvore Interativa</button>
+                <button class="btn btn-outline btn-sm" onclick="openEditor('${c.id}', 1)">✏️ Editar</button>
+                <button class="btn btn-whatsapp btn-sm" onclick="state.shareCardId='${c.id}'; render();">📲 Enviar / WhatsApp</button>
+                <button class="btn btn-ghost btn-sm" onclick="duplicateCard('${c.id}')">📋 Duplicar</button>
+                <button class="btn btn-ghost btn-sm" style="color:#a82b2b;" onclick="deleteCard('${c.id}')">🗑️ Excluir</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </main>
+  </div>`;
+}
+
+function renderEditor() {
+  const card = getActiveCard();
+  if (!card) return renderMural();
+
+  return `
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="btn btn-outline btn-sm" onclick="backToMural()">← Mural</button>
+      <div style="text-align:center;">
+        <div style="font-weight:700; font-size:14px;">${escapeHtml(card.coupleNames)}</div>
+        <div id="saveStatusBadge" style="font-size:11px; color:#15803d; font-weight:600;">${state.saveStatus}</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openStage('${card.id}', false)">👁️ Visualizar</button>
+    </header>
+
+    <div class="editor-wrap">
+      <div class="stepper">
+        <div class="step-pill ${state.editorStep===1?'active':''}" onclick="state.editorStep=1; render();">1. Casal & Data</div>
+        <div class="step-pill ${state.editorStep===2?'active':''}" onclick="state.editorStep=2; render();">2. Bolas (${card.ornaments.length})</div>
+        <div class="step-pill ${state.editorStep===3?'active':''}" onclick="state.editorStep=3; render();">3. Carta</div>
+        <div class="step-pill ${state.editorStep===4?'active':''}" onclick="state.editorStep=4; render();">4. Vales (${card.vouchers.length})</div>
+      </div>
+
+      ${state.editorStep === 1 ? `
+        <div class="panel">
+          <h3>✨ Nomes, Música e Início da História</h3>
+          <div class="field">
+            <label>Título no topo da árvore (ex: Vitória & Victor)</label>
+            <input class="input" value="${escapeHtml(card.coupleNames)}"
+              oninput="const c=getActiveCard(); c.coupleNames=this.value; persistCard(c);" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field">
+              <label>Para quem é (Destinatário)</label>
+              <input class="input" value="${escapeHtml(card.recipientName)}"
+                oninput="const c=getActiveCard(); c.recipientName=this.value; persistCard(c);" />
+            </div>
+            <div class="field">
+              <label>De quem (Assinatura)</label>
+              <input class="input" value="${escapeHtml(card.senderName)}"
+                oninput="const c=getActiveCard(); c.senderName=this.value; persistCard(c);" />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field">
+              <label>Data especial (Contador na Estrela)</label>
+              <input type="date" class="input" value="${escapeHtml(card.startDate)}"
+                onchange="const c=getActiveCard(); c.startDate=this.value; persistCard(c);" />
+            </div>
+            <div class="field">
+              <label>Melodia de Natal</label>
+              <select class="select" onchange="const c=getActiveCard(); c.musicTheme=this.value; persistCard(c);">
+                <option value="christmas-bells" ${card.musicTheme==='christmas-bells'?'selected':''}>Sinos de Natal (Alegre)</option>
+                <option value="silent-night" ${card.musicTheme==='silent-night'?'selected':''}>Noite Feliz (Romântica)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
+      ${state.editorStep === 2 ? `
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <h3 style="margin:0;">🔮 Bolas Fotográficas (Alta Definição)</h3>
+            <button class="btn btn-primary btn-sm" onclick="triggerMultiOrnamentPhotos()">📸 + Adicionar Fotos</button>
+          </div>
+          <p style="font-size:12.5px; color:var(--ink-muted); margin-top:0;">
+            Toque na foto redonda de qualquer bola para trocar pela foto da sua galeria em alta nitidez (1080px).
+          </p>
+          ${card.ornaments.map((o, idx) => `
+            <div class="ornament-edit-item">
+              <div class="thumb-btn" onclick="triggerSinglePhoto('ornament', ${idx})" title="Trocar foto">
+                <img src="${o.photo}" alt="" />
+                <span>Trocar</span>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <input class="input" style="margin-bottom:6px; font-weight:600;" value="${escapeHtml(o.title)}"
+                  placeholder="Título da lembrança"
+                  oninput="const c=getActiveCard(); c.ornaments[${idx}].title=this.value; persistCard(c);" />
+                <input class="input" style="font-size:13px;" value="${escapeHtml(o.caption)}"
+                  placeholder="Frase secreta desta bola..."
+                  oninput="const c=getActiveCard(); c.ornaments[${idx}].caption=this.value; persistCard(c);" />
+              </div>
+              ${card.ornaments.length > 1 ? `
+                <button class="btn btn-ghost btn-sm" style="color:#a82b2b;"
+                  onclick="const c=getActiveCard(); c.ornaments.splice(${idx},1); persistCard(c); render();">✕</button>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      ${state.editorStep === 3 ? `
+        <div class="panel">
+          <h3>💌 A Carta da Estrela</h3>
+          <div class="field">
+            <label>Chamada acima do envelope</label>
+            <input class="input" value="${escapeHtml(card.letterTitle)}"
+              oninput="const c=getActiveCard(); c.letterTitle=this.value; persistCard(c);" />
+          </div>
+          <div class="field">
+            <label>Texto da carta (as 2 primeiras fotos da árvore também aparecem como Polaroids na carta)</label>
+            <textarea class="textarea" rows="7"
+              oninput="const c=getActiveCard(); c.letterBody=this.value; persistCard(c);">${escapeHtml(card.letterBody)}</textarea>
+          </div>
+        </div>
+      ` : ''}
+
+      ${state.editorStep === 4 ? `
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">🎁 Caixas de Presente (Vales)</h3>
+            <button class="btn btn-gold btn-sm"
+              onclick="const c=getActiveCard(); c.vouchers.push({id:'v-'+Date.now(), title:'Novo Vale Especial', subtitle:'Válido para um desejo seu!', photo:ART.perfume}); persistCard(c); render();">
+              + Novo Vale
+            </button>
+          </div>
+          ${card.vouchers.map((v, idx) => `
+            <div class="ornament-edit-item">
+              <div class="thumb-btn" onclick="triggerSinglePhoto('voucher', ${idx})" title="Trocar imagem">
+                <img src="${v.photo}" alt="" />
+                <span>Trocar</span>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <input class="input" style="margin-bottom:6px; font-weight:600;" value="${escapeHtml(v.title)}"
+                  placeholder="Ex: Vale Perfume na Sephora"
+                  oninput="const c=getActiveCard(); c.vouchers[${idx}].title=this.value; persistCard(c);" />
+                <input class="input" style="font-size:13px;" value="${escapeHtml(v.subtitle)}"
+                  placeholder="Descrição do vale-presente"
+                  oninput="const c=getActiveCard(); c.vouchers[${idx}].subtitle=this.value; persistCard(c);" />
+              </div>
+              ${card.vouchers.length > 0 ? `
+                <button class="btn btn-ghost btn-sm" style="color:#a82b2b;"
+                  onclick="const c=getActiveCard(); c.vouchers.splice(${idx},1); persistCard(c); render();">✕</button>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+
+    <footer class="editor-footer">
+      ${state.editorStep > 1
+        ? `<button class="btn btn-outline" onclick="state.editorStep--; render();">← Anterior</button>`
+        : `<button class="btn btn-outline" onclick="backToMural()">Mural</button>`}
+
+      ${state.editorStep < 4
+        ? `<button class="btn btn-primary" onclick="state.editorStep++; render();">Continuar →</button>`
+        : `<button class="btn btn-whatsapp" onclick="persistCard(getActiveCard()); state.shareCardId='${card.id}'; render();">✓ Concluir e Enviar no WhatsApp</button>`}
+    </footer>
+  </div>`;
+}
+
+function renderStage() {
+  const card = getActiveCard();
+  if (!card) return renderMural();
+
+  const totalSurprises = card.ornaments.length + card.vouchers.length;
+  const remaining = Math.max(0, totalSurprises - (state.openedOrnaments.size + state.openedVouchers.size));
+  const elapsed = getElapsedBreakdown(card.startDate);
+
+  return `
+  <div class="stage ${state.treeLit ? 'lit' : ''}">
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="stage-hud">
+      <div class="hud-nav">
+        ${!state.giftOnlyMode ? `
+          <button class="hud-pill" onclick="backToMural()">← Mural</button>
+        ` : `<span></span>`}
+
+        <div style="display:flex; gap:6px;">
+          <button class="hud-pill" onclick="isMuted=!isMuted; if(isMuted) stopChristmasMelody(); else if(state.treeLit) startChristmasMelody('${card.musicTheme}'); render();">
+            ${isMuted ? '🔇 Som' : '🎵 Música'}
+          </button>
+          ${!state.giftOnlyMode ? `
+            <button class="hud-pill" onclick="openEditor('${card.id}', 1)">✏️ Editar</button>
+            <button class="hud-pill" onclick="state.shareCardId='${card.id}'; render();">📲 Enviar</button>
+          ` : ''}
+        </div>
+      </div>
+
+      <h1 class="couple-heading">${escapeHtml(card.coupleNames)}</h1>
+      <p class="surprise-counter">
+        ${!state.treeLit
+          ? `Um presente especial para ${escapeHtml(card.recipientName)}`
+          : (remaining > 0
+              ? `Ainda tem ${remaining} ${remaining === 1 ? 'surpresa esperando' : 'surpresas esperando'} por você`
+              : `Você descobriu todas as surpresas da nossa árvore ✨`)}
+      </p>
+    </div>
+
+    <div class="night-hint">
+      <p>Toque na estrela para acender a árvore</p>
+      <svg width="48" height="44" viewBox="0 0 48 44" fill="none">
+        <path d="M12 38 C14 22 24 14 34 8" stroke="#f7d98c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+        <path d="M27 7 L35 7 L33 15" stroke="#f7d98c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="tree-scene">
+      <!-- Watercolor distant pine silhouettes -->
+      <svg class="bg-pines" viewBox="0 0 400 140" preserveAspectRatio="none">
+        <path d="M0 140 L0 95 L22 55 L44 95 L68 45 L94 95 L125 60 L155 105 L245 105 L278 52 L310 96 L342 48 L374 96 L400 68 L400 140 Z" fill="#9fb6cc"/>
+      </svg>
+      <div class="snow-ground"></div>
+
+      <div class="tree-container">
+        <button class="top-star-btn" onclick="handleStarTap()" title="${state.treeLit ? 'Abrir Carta da Estrela' : 'Acender a Árvore'}">
+          <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <polygon points="34,4 42,24 64,26 47,40 52,61 34,50 16,61 21,40 4,26 26,24"
+              fill="#f7d98c" stroke="#d9a13b" stroke-width="2"/>
+            <polygon points="34,4 42,24 34,35" fill="#fff2c2"/>
+          </svg>
+        </button>
+
+        ${renderWatercolorTreeSvg()}
+
+        ${card.ornaments.map((o, idx) => {
+          const pos = ORNAMENT_POSITIONS[idx % ORNAMENT_POSITIONS.length];
+          const unseen = !state.openedOrnaments.has(idx);
+          return `
+          <button class="ornament-node ${unseen ? 'unseen' : ''}"
+            style="left:${pos.x}%; top:${pos.y}%; transition-delay:${idx * 70}ms;"
+            onclick="openOrnamentModal(${idx})">
+            <img src="${o.photo}" alt="${escapeHtml(o.title)}" />
+          </button>`;
+        }).join('')}
+      </div>
+
+      <div class="gifts-row">
+        ${card.vouchers.map((v, idx) => {
+          const unseen = !state.openedVouchers.has(idx);
+          return `
+          <button class="gift-box-btn ${unseen ? 'unseen' : ''}" onclick="openVoucherModal(${idx})" title="Abrir presente">
+            ${renderGiftBoxSvg(idx)}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${state.activeOrnamentIdx !== null ? renderOrnamentModal(card) : ''}
+    ${state.starModalOpen ? renderStarLetterModal(card, elapsed) : ''}
+    ${state.activeVoucherIdx !== null ? renderVoucherModal(card) : ''}
+    ${state.finaleShown ? renderFinaleModal(card) : ''}
+  </div>`;
+}
+
+function renderOrnamentModal(card) {
+  const idx = state.activeOrnamentIdx;
+  const item = card.ornaments[idx];
+  if (!item) return '';
+  const total = card.ornaments.length;
+  const prevIdx = (idx - 1 + total) % total;
+  const nextIdx = (idx + 1) % total;
+
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) closeStageModals()">
+    <div class="memory-card">
+      <button class="modal-close" onclick="closeStageModals()">✕</button>
+      <div class="memory-photo-frame">
+        <img src="${item.photo}" alt="${escapeHtml(item.title)}" />
+      </div>
+      <h3 class="memory-title">${escapeHtml(item.title)}</h3>
+      <p class="memory-caption">${escapeHtml(item.caption)}</p>
+      <div class="memory-nav">
+        <button class="btn btn-outline btn-sm" onclick="openOrnamentModal(${prevIdx})">‹ Anterior</button>
+        <span style="font-size:12px; font-weight:700; color:var(--ink-muted);">${idx + 1} de ${total}</span>
+        <button class="btn btn-primary btn-sm" onclick="openOrnamentModal(${nextIdx})">Próxima ›</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderStarLetterModal(card, elapsed) {
+  const paragraphs = (card.letterBody || '').split(/\n+/).filter(Boolean);
+  const photo1 = card.ornaments[0] && card.ornaments[0].photo;
+  const photo2 = card.ornaments[1] && card.ornaments[1].photo;
+
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) closeStageModals()">
+    <div class="letter-sheet">
+      <button class="modal-close" onclick="closeStageModals()">✕</button>
+      <div style="font-size:34px;">⭐</div>
+      <div class="serif" style="font-style:italic; font-size:18px; color:var(--ink-muted); margin-top:4px;">
+        Nossa estrela brilha há
+      </div>
+
+      <div class="counter-grid">
+        <div>
+          <div class="counter-num">${elapsed.years}</div>
+          <div class="counter-lbl">ANOS</div>
+        </div>
+        <div>
+          <div class="counter-num">${elapsed.months}</div>
+          <div class="counter-lbl">MESES</div>
+        </div>
+        <div>
+          <div class="counter-num">${elapsed.days}</div>
+          <div class="counter-lbl">DIAS</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;">
+        e contando <strong id="liveClockSpan" style="color:var(--red);">${elapsed.clock}</strong><br/>
+        <span style="font-style:italic; font-size:12px;">desde ${elapsed.formattedDate}</span>
+      </div>
+
+      <div class="serif" style="font-style:italic; font-size:20px; font-weight:700; color:var(--red);">
+        ${escapeHtml(card.letterTitle)}
+      </div>
+
+      ${!state.envelopeOpened ? `
+        <div class="envelope-box" onclick="state.envelopeOpened=true; render();">
+          <div class="wax-seal">❤</div>
+          <div style="font-size:12px; color:var(--ink-muted);">para</div>
+          <div class="script" style="font-size:30px; color:var(--ink); line-height:1.1;">${escapeHtml(card.recipientName)}</div>
+          <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">com amor, de ${escapeHtml(card.senderName)}</div>
+          <div style="margin-top:10px; font-size:11.5px; font-weight:700; color:var(--red);">Toque no selo para abrir a carta</div>
+        </div>
+      ` : `
+        <div class="letter-body">
+          ${paragraphs.map((p, i) => `
+            <p>${escapeHtml(p)}</p>
+            ${i === 0 && photo1 ? `<div class="inline-polaroid"><img src="${photo1}" alt="" /></div>` : ''}
+            ${i === 1 && photo2 ? `<div class="inline-polaroid" style="transform:rotate(1.8deg);"><img src="${photo2}" alt="" /></div>` : ''}
+          `).join('')}
+          <div class="script" style="font-size:28px; color:var(--red); text-align:right; margin-top:14px;">
+            Com amor, ${escapeHtml(card.senderName)}
+          </div>
+        </div>
+      `}
+    </div>
+  </div>`;
+}
+
+function renderVoucherModal(card) {
+  const idx = state.activeVoucherIdx;
+  const v = card.vouchers[idx];
+  if (!v) return '';
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) closeStageModals()">
+    <div class="voucher-card">
+      <button class="modal-close" onclick="closeStageModals()">✕</button>
+      <span class="voucher-badge">VALE-PRESENTE Nº 0${idx + 1}</span>
+      <div style="margin:14px auto; width:160px; height:160px; border-radius:16px; overflow:hidden; border:3px solid #fff; box-shadow:0 8px 20px rgba(0,0,0,0.12);">
+        <img src="${v.photo}" style="width:100%; height:100%; object-fit:cover;" alt="" />
+      </div>
+      <h3 class="serif" style="font-size:26px; color:var(--red); font-style:italic; margin:0 0 6px;">
+        ${escapeHtml(v.title)}
+      </h3>
+      <p style="font-size:13.5px; color:var(--ink); line-height:1.45; margin:0 0 14px;">
+        ${escapeHtml(v.subtitle)}
+      </p>
+      <div style="border-top:1px dashed var(--paper-border); padding-top:10px; font-size:12px; color:var(--ink-muted);">
+        Para <strong>${escapeHtml(card.recipientName)}</strong> • De <strong>${escapeHtml(card.senderName)}</strong><br/>
+        <span style="color:var(--red); font-weight:700;">✨ Válido para sempre</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFinaleModal(card) {
+  const cover = (card.ornaments[0] && card.ornaments[0].photo) || ART.hug;
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) { state.finaleShown=false; render(); }">
+    <div class="memory-card" style="border:2px solid var(--gold);">
+      <button class="modal-close" onclick="state.finaleShown=false; render();">✕</button>
+      <div style="font-size:28px; margin-bottom:4px;">🎄✨❤️</div>
+      <h3 class="memory-title">Árvore Completa!</h3>
+      <div style="width:140px; height:140px; border-radius:50%; overflow:hidden; margin:10px auto; border:4px solid var(--red); box-shadow:0 8px 24px rgba(140,35,35,0.28);">
+        <img src="${cover}" style="width:100%; height:100%; object-fit:cover;" alt="" />
+      </div>
+      <p class="memory-caption">
+        Feliz Natal, <strong>${escapeHtml(card.recipientName)}</strong>! Que cada lembrança dessa árvore ilumine o nosso próximo ano.
+      </p>
+      <button class="btn btn-primary" style="width:100%;" onclick="state.finaleShown=false; render();">Continuar admirando a árvore</button>
+    </div>
+  </div>`;
+}
+
+function renderShareModal() {
+  if (!state.shareCardId) return '';
+  const card = state.cards.find(c => c.id === state.shareCardId);
+  if (!card) return '';
+
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) { state.shareCardId=null; render(); }">
+    <div class="share-sheet">
+      <button class="modal-close" onclick="state.shareCardId=null; render();">✕</button>
+      <h3 class="serif" style="font-size:26px; color:var(--red); margin:0 0 6px;">📲 Enviar Presente no WhatsApp</h3>
+      <p style="font-size:13px; color:var(--ink-muted); margin:0 0 12px;">
+        Gere o arquivo interativo completo de <strong>${escapeHtml(card.coupleNames)}</strong> com todas as suas fotos em alta definição, música e Vales-Presente embutidos. Quem receber só precisa tocar no arquivo para abrir no navegador!
+      </p>
+
+      <div class="wa-preview">
+        <strong>🎄 ${escapeHtml(card.coupleNames)} — Árvore de Natal</strong><br/>
+        "Montei uma Árvore de Natal interativa especial para você, ${escapeHtml(card.recipientName)}! Toque para acender a estrela ✨❤️"
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <button class="btn btn-whatsapp" style="width:100%; padding:13px;" onclick="shareStandaloneGiftWhatsApp('${card.id}')">
+          📲 Compartilhar Cartão no WhatsApp
+        </button>
+        <button class="btn btn-gold" style="width:100%; padding:12px;" onclick="downloadStandaloneGift('${card.id}')">
+          📥 Baixar Arquivo do Cartão (.HTML)
+        </button>
+      </div>
+
+      <div style="margin-top:14px; padding:10px 12px; background:var(--paper); border-radius:12px; font-size:12px; color:var(--ink-muted); line-height:1.45;">
+        <strong>💡 Dica para Link Público + QR Code:</strong> Se quiser um link curto (<code>https://...</code>) para gerar QR Code impresso, baixe o arquivo <code>.HTML</code> acima e arraste em <strong>app.netlify.com/drop</strong> (grátis em 10 segundos).
+      </div>
+    </div>
+  </div>`;
+}
+
+function exportFullStudioBackup() {
+  const payload = {
+    app: 'EstrelaDoNatal',
+    exportedAt: new Date().toISOString(),
+    roomCode: state.roomCode,
+    userName: state.userName,
+    cards: state.cards
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `estrela-do-natal-projeto-completo-${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function triggerImportBackup() {
+  const input = document.getElementById('globalBackupInput');
+  input.value = '';
+  input.onchange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        const importedCards = Array.isArray(data) ? data : (data.cards || []);
+        if (!importedCards.length) {
+          alert('Nenhum cartão encontrado neste arquivo.');
+          return;
+        }
+        for (const c of importedCards) {
+          await dbSaveCard(c);
+          const idx = state.cards.findIndex(x => x.id === c.id);
+          if (idx >= 0) state.cards[idx] = c;
+          else state.cards.unshift(c);
+        }
+        if (data.roomCode) { state.roomCode = data.roomCode; localStorage.setItem('estrela_room', data.roomCode); }
+        render();
+        alert(`✅ ${importedCards.length} cartão(ões) importado(s) com todas as fotos e informações!`);
+      } catch (err) {
+        alert('Erro ao ler o arquivo de backup JSON.');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function renderAntigravityModal() {
+  if (!state.antigravityModal) return '';
+  const promptText = `Tenho o projeto "Estrela do Natal" (arquivo HTML/JSON anexo) já com os dados e fotos salvos do cartão de Vitória & Victor e dos meus amigos. Quero continuar evoluindo esse projeto aqui no Antigravity mantendo intactos todos os cartões, fotos em alta resolução, textos, contador e vales-presente já criados, e publicar online com link compartilhável e QR Code para cada amigo enviar no WhatsApp.`;
+  return `
+  <div class="stage-modal" onclick="if(event.target===this) { state.antigravityModal=false; render(); }">
+    <div class="share-sheet">
+      <button class="modal-close" onclick="state.antigravityModal=false; render();">✕</button>
+      <h3 class="serif" style="font-size:26px; color:var(--red); margin:0 0 6px;">🚀 Exportar Projeto para o Antigravity</h3>
+      <p style="font-size:13px; color:var(--ink-muted); margin:0 0 12px; line-height:1.5;">
+        Siga estes 3 passos para levar <strong>todo o código + todas as suas fotos e textos salvos</strong> para o Antigravity sem perder nada:
+      </p>
+      <ol style="font-size:13px; color:var(--ink); padding-left:18px; line-height:1.6; margin:0 0 14px;">
+        <li>Clique em <strong>Exportar Projeto Completo (.JSON)</strong> abaixo (ou baixe o <code>.HTML</code> do seu cartão).</li>
+        <li>Abra o <strong>Antigravity</strong>, crie uma pasta/projeto novo e arraste o arquivo baixado para dentro dele.</li>
+        <li>Cole o prompt abaixo no chat do Antigravity para ele continuar exatamente de onde você parou:</li>
+      </ol>
+      <textarea id="agPromptBox" class="textarea" readonly style="font-size:12px; min-height:95px; background:#f4f1ea;">${escapeHtml(promptText)}</textarea>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+        <button class="btn btn-gold" style="width:100%;" onclick="exportFullStudioBackup()">
+          💾 1. Baixar Arquivo com Tudo Salvo (.JSON)
+        </button>
+        <button class="btn btn-primary" style="width:100%;" onclick="navigator.clipboard.writeText(document.getElementById('agPromptBox').value); this.textContent='✓ Prompt Copiado!';">
+          📋 2. Copiar Prompt para o Antigravity
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// =========================================================================
+// MAIN RENDER LOOP & BOOTSTRAP
+// =========================================================================
+function render() {
+  const root = document.getElementById('app');
+  if (!root) return;
+
+  let html = '';
+  if (state.view === 'stage') html = renderStage();
+  else if (state.view === 'editor') html = renderEditor();
+  else html = renderMural();
+
+  if (state.shareCardId) html += renderShareModal();
+  if (state.antigravityModal) html += renderAntigravityModal();
+  root.innerHTML = html;
+}
+
+async function bootApp() {
+  if (EMBEDDED_GIFT_CARD) {
+    state.cards = [EMBEDDED_GIFT_CARD];
+    openStage(EMBEDDED_GIFT_CARD.id, true);
+    return;
+  }
+
+  const saved = await dbGetAllCards();
+  if (saved && saved.length > 0) {
+    state.cards = saved.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  } else {
+    state.cards = DEMO_CARDS;
+    for (const c of DEMO_CARDS) await dbSaveCard(c);
+  }
+  state.activeCardId = state.cards[0].id;
+  render();
+}
+
+bootApp();
+</script>
+</body>
+</html>
