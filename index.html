@@ -486,7 +486,9 @@ const DEMO_CARDS = [
     startDate: '2023-03-14',
     musicTheme: 'christmas-bells',
     letterTitle: 'Victor deixou uma carta para você',
-    letterBody: 'Desde que você entrou na minha vida, cada dia ganhou mais luz, mais risadas e mais sentido. Montei essa árvore com algumas das nossas lembranças favoritas para lembrar o quanto eu amo construir cada capítulo ao seu lado.\n\nQue este Natal seja apenas mais um de infinitos que vamos celebrar juntos. Feliz Natal, meu amor!',
+    letterBody: 'Desde que você entrou na minha vida, cada dia ganhou mais luz, mais risadas e mais sentido. Montei essa árvore com algumas das nossas lembranças favoritas para lembrar o quanto eu amo construir cada capítulo ao seu lado.
+
+Que este Natal seja apenas mais um de infinitos que vamos celebrar juntos. Feliz Natal, meu amor!',
     ornaments: [
       { id: 'o1', title: 'O começo de tudo', caption: 'O dia em que a nossa história começou e mudou tudo para melhor.', photo: ART.start },
       { id: 'o2', title: 'As rosas', caption: 'Porque você merece flores em todos os momentos da vida.', photo: ART.roses },
@@ -610,6 +612,7 @@ function startChristmasMelody(theme = 'christmas-bells') {
     if (!audioCtx) audioCtx = new AudioContext();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
+    // Notes for "We Wish You a Merry Christmas" / "Jingle Bells" chime
     const melodies = {
       'christmas-bells': [
         [261.63, 0.35], [349.23, 0.35], [349.23, 0.2], [392.00, 0.2], [349.23, 0.2], [329.63, 0.2],
@@ -664,6 +667,7 @@ const state = {
   activeCardId: null,
   editorStep: 1,
   saveStatus: 'Salvo no dispositivo',
+  // Stage interactive state
   treeLit: false,
   openedOrnaments: new Set(),
   openedVouchers: new Set(),
@@ -676,6 +680,7 @@ const state = {
   antigravityModal: false
 };
 
+// If this HTML was exported as a standalone gift file, inject embedded card directly:
 const EMBEDDED_GIFT_CARD = window.__EMBEDDED_GIFT_CARD__ || null;
 
 function escapeHtml(str) {
@@ -694,10 +699,12 @@ function getActiveCard() {
 // STANDALONE PORTABLE GIFT EXPORTER (.HTML FOR WHATSAPP / OFFLINE / WEB)
 // =========================================================================
 function buildStandaloneGiftHtml(card) {
-  const safeJson = JSON.stringify(card).replace(/<\//g, '<\\/');
+  const safeJson = JSON.stringify(card).replace(/<\//g, '<\/');
   const currentDocHtml = document.documentElement.outerHTML;
   const injection = `<script>window.__EMBEDDED_GIFT_CARD__ = ${safeJson};<\/script>`;
-  return '<!DOCTYPE html>\n' + currentDocHtml.replace('<script>', injection + '\n<script>');
+  return '<!DOCTYPE html>
+' + currentDocHtml.replace('<script>', injection + '
+<script>');
 }
 
 function downloadStandaloneGift(cardId) {
@@ -737,6 +744,7 @@ async function shareStandaloneGiftWhatsApp(cardId) {
       if (e.name === 'AbortError') return;
     }
   }
+  // Fallback: download file + open WhatsApp message prompt
   downloadStandaloneGift(cardId);
   alert(`Arquivo "${filename}" baixado! Agora basta anexar esse arquivo na conversa do WhatsApp para ${card.recipientName} abrir no celular.`);
 }
@@ -747,6 +755,7 @@ async function shareStandaloneGiftWhatsApp(cardId) {
 function getElapsedBreakdown(dateStr) {
   const start = new Date((dateStr || '2023-03-14') + 'T00:00:00');
   const now = new Date();
+  let diff = Math.max(0, now - start);
 
   let years = now.getFullYear() - start.getFullYear();
   let months = now.getMonth() - start.getMonth();
@@ -842,21 +851,27 @@ function createNewCard(preset = 'couple') {
       recipientName: 'Meu Amor',
       senderName: state.userName,
       letterTitle: `${state.userName} deixou uma carta para você`,
-      letterBody: 'Cada momento ao seu lado transforma dias comuns em memórias que eu quero guardar para sempre. Que o nosso Natal seja cheio de carinho, paz e sonhos realizados.\n\nTe amo muito!'
+      letterBody: 'Cada momento ao seu lado transforma dias comuns em memórias que eu quero guardar para sempre. Que o nosso Natal seja cheio de carinho, paz e sonhos realizados.
+
+Te amo muito!'
     },
     family: {
       coupleNames: `Família ${state.userName}`,
       recipientName: 'Família',
       senderName: state.userName,
       letterTitle: `Uma mensagem de Natal de ${state.userName}`,
-      letterBody: 'Obrigado por serem meu abrigo, minha alegria e minha maior inspiração todos os anos. Mesmo nos dias corridos, vocês são o meu melhor presente.\n\nFeliz Natal para todos nós!'
+      letterBody: 'Obrigado por serem meu abrigo, minha alegria e minha maior inspiração todos os anos. Mesmo nos dias corridos, vocês são o meu melhor presente.
+
+Feliz Natal para todos nós!'
     },
     friend: {
       coupleNames: `${state.userName} & Amizade`,
       recipientName: 'Meu Amigo(a)',
       senderName: state.userName,
       letterTitle: `${state.userName} preparou uma surpresa para você`,
-      letterBody: 'Amizade de verdade é aquela que torna qualquer fase mais leve. Separei algumas fotos nossas para agradecer por estar sempre por perto.\n\nFeliz Natal e um ano novo incrível!'
+      letterBody: 'Amizade de verdade é aquela que torna qualquer fase mais leve. Separei algumas fotos nossas para agradecer por estar sempre por perto.
+
+Feliz Natal e um ano novo incrível!'
     }
   };
   const p = presets[preset] || presets.couple;
@@ -1158,6 +1173,7 @@ function renderMural() {
         </div>
       </section>
 
+
       <div class="section-head" style="flex-wrap:wrap; gap:8px;">
         <h2 class="section-title">Árvores do Grupo (${roomCards.length})</h2>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1166,6 +1182,7 @@ function renderMural() {
           <button class="btn btn-gold btn-sm" onclick="state.antigravityModal=true; render();">🚀 Levar p/ Antigravity</button>
         </div>
       </div>
+
 
       <div class="cards-grid">
         ${roomCards.map(c => {
@@ -1475,7 +1492,8 @@ function renderOrnamentModal(card) {
 }
 
 function renderStarLetterModal(card, elapsed) {
-  const paragraphs = (card.letterBody || '').split(/\n+/).filter(Boolean);
+  const paragraphs = (card.letterBody || '').split(/
++/).filter(Boolean);
   const photo1 = card.ornaments[0] && card.ornaments[0].photo;
   const photo2 = card.ornaments[1] && card.ornaments[1].photo;
 
@@ -1615,6 +1633,7 @@ function renderShareModal() {
     </div>
   </div>`;
 }
+
 
 function exportFullStudioBackup() {
   const payload = {
